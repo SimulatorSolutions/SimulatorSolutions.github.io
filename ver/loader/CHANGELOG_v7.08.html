@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loader — Change Log by Feature Area</title>
+<style>
+  body { font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+  h1 { color: #1a5276; border-bottom: 2px solid #1a5276; padding-bottom: 8px; }
+  h2 { color: #2c3e50; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { color: #34495e; }
+  h4 { color: #4a6278; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.95em; }
+  img { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  pre { background: #f4f4f4; padding: 14px; border-radius: 5px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.9em; border: 1px solid #ddd; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  .note { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin: 12px 0; }
+  .callout-tip { background: #eafaf1; border-left: 4px solid #27ae60; padding: 10px 14px; margin: 12px 0; }
+  .callout-warning { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin: 12px 0; }
+  .callout-caution { background: #fdedec; border-left: 4px solid #e74c3c; padding: 10px 14px; margin: 12px 0; }
+  .callout-step { background: #eaf2f8; border-left: 4px solid #2980b9; padding: 10px 14px; margin: 12px 0; }
+  .callout-info { background: #eaf2f8; border-left: 4px solid #2980b9; padding: 10px 14px; margin: 12px 0; }
+  /* Block content nested inside a callout: keep it tight to the box. A heading in here is a
+     label, not a page section, so it drops the section border and the big top margin. */
+  .callout > :first-child { margin-top: 0; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout h1, .callout h2, .callout h3, .callout h4, .callout h5, .callout h6 {
+    margin: 10px 0 6px; border-bottom: none; padding-bottom: 0; font-size: 1.05em; }
+  .callout table, .callout pre { margin: 8px 0; }
+  .callout blockquote, .callout .callout { margin: 8px 0; }
+  .filepath { color: #7d3c98; }
+  a { color: #2980b9; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 24px 0; }
+  s { color: #999; }
+</style>
+</head>
+<body>
+
+<h1 id="loader-change-log-by-feature-area">Loader — Change Log by Feature Area</h1>
+
+<h2 id="contents">Contents</h2>
+<ul>
+  <li><a href="#loader-change-log-by-feature-area">Loader — Change Log by Feature Area</a><ul>
+  <li><a href="#board-types-upload">Board Types &amp; Upload</a></li>
+  <li><a href="#git-integration">Git Integration</a></li>
+  <li><a href="#editor-multi-file">Editor &amp; Multi-file</a></li>
+  <li><a href="#compile-build-server">Compile &amp; Build Server</a></li>
+  <li><a href="#syntax-highlighting">Syntax Highlighting</a></li>
+  <li><a href="#claude-ai-assistant">Claude AI Assistant</a></li>
+  <li><a href="#terminal-serial">Terminal &amp; Serial</a></li>
+  <li><a href="#security-privacy-auto-update">Security, Privacy &amp; Auto-update</a></li>
+  <li><a href="#documentation">Documentation</a></li>
+  <li><a href="#ui-general">UI &amp; General</a></li>
+</ul>
+</li>
+</ul>
+
+
+<p><em>v4.x → v7.08 · Build 2705 · June 2025 – December 2026</em>
+<em>Grouped by feature area. For a chronological view see <a href="CHANGELOG_v7.08.html">CHANGELOG_v7.08.md</a>.</em></p>
+
+<hr>
+
+<h2 id="board-types-upload">Board Types &amp; Upload</h2>
+
+<p>The upload system was almost entirely rewritten over this period. The original
+single avrdude path has been replaced by a configurable, per-board dispatch
+system supporting four upload methods across AVR, SAMD, STM32 and generic CLI
+targets. This is the largest area of change in the 6.x line and the one with
+the most to test across different hardware combinations.</p>
+
+<ul>
+  <li><strong>Per-board configuration via <code>boardtype.json</code></strong> <em>(Feb–Jun 2026)</em> — upload behaviour is driven by a JSON file rather than hard-coded defaults. Each board entry specifies its upload type, tool paths, MCU settings, RAM/flash limits and FTR hex path. The Board Manager dialog lets you add, edit and remove boards without editing the file by hand.</li>
+</ul>
+
+<ul>
+  <li><strong>SAMD board upload</strong> <em>(May 2026)</em> — initial support for uploading to SAMD-based boards (for example SimStack Stepper) via bossac, with the tools shipped in the <code>tools/</code> folder rather than taken from an Arduino installation.</li>
+</ul>
+
+<ul>
+  <li><strong>STM32 / Blackpill DFU upload</strong> <em>(May–Jun 2026)</em> — new <code>uploadType: &quot;dfu-util&quot;</code> for STM32F411 (Blackpill) and similar boards that program over USB DFU rather than serial. Supports:</li>
+  <li>Configurable flash address (default <code>0x08008000</code>) and USB VID:PID for device detection.</li>
+  <li>Serial-triggered bootloader entry before handing off to DFU.</li>
+  <li>A signed DFU tool to suppress OS security warnings.</li>
+  <li>Upload to bare bootloaders (boards with no existing firmware).</li>
+</ul>
+
+<ul>
+  <li><strong>CLI uploader</strong> <em>(May 2026)</em> — new <code>uploadType: &quot;cli&quot;</code> for boards like Teensy and the ARINC v2 hardware. Configure any command-line upload tool via <code>cliUploaderPath</code> and an argument template using <code>{file}</code>, <code>{mcu}</code> and <code>{port}</code> placeholders.</li>
+</ul>
+
+<ul>
+  <li><strong>Cancel upload</strong> <em>(Jun 2026)</em> — firmware uploads can be cancelled mid-flight without restarting the app.</li>
+</ul>
+
+<ul>
+  <li><strong>FTR per board type</strong> <em>(Jun 2026)</em> — <code>boardtype.json</code> supports a per-board <code>ftrPath</code> pointing to that board's Factory Test Routine hex. The &quot;Open FTR…&quot; button picks up the right file for the active board, replacing the single global FTR.</li>
+</ul>
+
+<ul>
+  <li><strong>Board Manager dynamic UI</strong> <em>(Jun 2026)</em> — the Board Manager shows only the configuration fields relevant to the selected upload type. Avrdude, bossac, dfu-util and CLI each have their own focused layout.</li>
+</ul>
+
+<ul>
+  <li><strong>Self-contained package</strong> <em>(Jun 2026)</em> — the legacy Mac AVR tool was removed, and <code>boardtype.json</code> and the STM32 test firmware (<code>FTRWeb.hex</code>) are now included in the build output. &quot;Serial&quot; upload is labelled &quot;USB&quot; in the UI.</li>
+</ul>
+
+<ul>
+  <li><strong>Teensy 4.x upload fix</strong> <em>(Jul 2026)</em> — the bundled <code>teensy_loader_cli.exe</code> is now a corrected build that reliably writes firmware to Teensy 4.x boards (ARINC v2). The previous one stalled and reported &quot;error writing to Teensy&quot;. The upload log now ends with a clear <em>Upload complete</em> line, and the network-upload menu item (F7) is disabled for USB-only boards.</li>
+</ul>
+
+<ul>
+  <li><strong>Firmware file picker defaults to HEX</strong> <em>(Jul 2026)</em> — the Open Hex dialog opens filtered to <code>.hex</code> files. <code>.bin</code>, combined firmware and All Files remain in the filter list, so boards supplied with pre-built binaries are unaffected.</li>
+</ul>
+
+<ul>
+  <li><strong>One-key compile-and-network-upload (F2)</strong> <em>(Aug 2026)</em> — a new <em>Compile &amp; Network Upload</em> action (Action menu, or <strong>F2</strong>) compiles the active sketch and, on a successful compile, starts the over-network (TFTP) upload and switches to the Upload tab. Network-capable boards compile then upload; USB-only boards compile only, with no error popup. <strong>F3</strong> stays compile-only.</li>
+</ul>
+
+<ul>
+  <li><strong>FTR firmware always ships with the build</strong> <em>(Aug 2026)</em> — the Factory Test Routine hex files are kept in a tracked <code>firmware/</code> folder and packaged from there, so a clean checkout can no longer produce a package without them.</li>
+</ul>
+
+<ul>
+  <li><strong>Firmware upload optimisations</strong> <em>(Mar 2026)</em> — general reliability improvements and fixes to the upload flow.</li>
+</ul>
+
+<hr>
+
+<h2 id="git-integration">Git Integration</h2>
+
+<p>Git support moved from a single-repository add-on to a full multi-repository
+workflow, then gained plain-English troubleshooting and, most recently, a rule
+that every site works on the main branch. If you use the Loader's Git features,
+test with a repository checked out on a side branch as well as on main.</p>
+
+<ul>
+  <li><strong>Multi-repository support</strong> <em>(Mar 2026)</em> — a Repo Selector (Git ▸ Set Repository, or Ctrl+Alt+R) lets you configure and switch between several Git repositories without leaving the app. The active repo is restored on the next launch, and the old single-repo settings are migrated automatically.</li>
+</ul>
+
+<ul>
+  <li><strong>Commit &amp; push all repos</strong> <em>(Mar 2026)</em> — one action commits and pushes every configured repository.</li>
+</ul>
+
+<ul>
+  <li><strong>Performance and clone resilience</strong> <em>(Mar 2026)</em> — faster fetch and pull; clearer errors during a clone; cloning a repo no longer changes the active repo. Long operations show a progress animation.</li>
+</ul>
+
+<ul>
+  <li><strong>Push and pull error reporting</strong> <em>(Mar 2026)</em> — a failed push shows an error instead of claiming success, and pull no longer picks the wrong branch name.</li>
+</ul>
+
+<ul>
+  <li><strong>Timestamps in console output</strong> <em>(Mar 2026)</em> — console messages carry timestamps, so events from Git, compile and upload are easy to line up.</li>
+</ul>
+
+<ul>
+  <li><strong>Resolve Git Issue</strong> <em>(Sep 2026, v6.94)</em> — a failed pull, push or clone is explained in plain English with a <strong>Resolve…</strong> button. <em>Git ▸ Resolve Git Issue…</em> (Ctrl+Alt+I) can fetch, switch branch, retry, fix the address or token, or (after you confirm) set changes aside, discard them or reset to the server copy.</li>
+</ul>
+
+<ul>
+  <li><strong>Main branch only</strong> <em>(Oct 2026, v7.06)</em> — every Git action (Pull, Commit, Commit and Push, Push, Commit and Push All, and commit on exit or compile) checks the branch first. Off main, a dialog offers <strong>Merge into main</strong>, <strong>Switch to main</strong> or <strong>Cancel</strong>. Merge sets your changes aside, brings main up to date, merges the branch in and puts your changes back; the branch is never deleted. The <em>History</em> tab shows <code>[branch]</code> while off main.</li>
+</ul>
+
+<ul>
+  <li><strong>Pull no longer misses other sites' changes</strong> <em>(Oct 2026, v7.06)</em> — on a branch with no link to the server, Pull fetched but merged nothing, so files pushed from another site never arrived. Pull now always names the server branch.</li>
+</ul>
+
+<hr>
+
+<h2 id="editor-multi-file">Editor &amp; Multi-file</h2>
+
+<p>The editor moved from a single-file view to a multi-tab, split-pane workspace in
+v5.0, and the <code>#includelocal</code> library embedding it introduced was rebuilt in
+July 2026. Test the embedding with real multi-file sketches.</p>
+
+<ul>
+  <li><strong>Multi-file editor</strong> <em>(Feb 2026, v5.0)</em> — open and edit several files at once in a split-pane tabbed editor. Drag tabs to split the view horizontally or vertically. Supported types: <code>.ino</code>, <code>.cpp</code>, <code>.h</code>, <code>.ini</code>, <code>.txt</code>.</li>
+</ul>
+
+<ul>
+  <li><strong>Local library embedding (<code>#includelocal</code>)</strong> <em>(Feb 2026, v5.0)</em> — put <code>.h</code> and <code>.cpp</code> files in the <code>libraries/</code> folder and reference them with <code>#includelocal filename.h</code>; the Loader adds them to the source it sends to the build server.</li>
+</ul>
+
+<ul>
+  <li><strong>File-open filters</strong> <em>(Mar 2026)</em> — the file chooser shows all editable types (<code>.ino</code>, <code>.cpp</code>, <code>.h</code>, <code>.ini</code>, <code>.txt</code>) rather than <code>.ino</code> only.</li>
+</ul>
+
+<ul>
+  <li><strong>Editor line number fix</strong> <em>(Jun 2026)</em> — corrected wrong line numbers in the editor gutter.</li>
+</ul>
+
+<ul>
+  <li><strong><code>#includelocal</code> sketch-folder override</strong> <em>(Jul 2026)</em> — companion files are found in the sketch's own folder first, then the shared <code>libraries/</code> folder. A sketch can ship its own copy of a header (and matching <code>.cpp</code>) that overrides the shared one; the paired <code>.cpp</code> comes from wherever the header was found.</li>
+</ul>
+
+<ul>
+  <li><strong><code>#includelocal</code> produces a fully self-contained source file</strong> <em>(Jul 2026)</em> — the build server accepts exactly one file per compile, so the Loader flattens the sketch and every local companion it references into one source. That flattening was rewritten so the result always compiles on its own:</li>
+  <li><strong>Companion headers can include their siblings the ordinary C++ way.</strong> A header that pulls in a neighbouring header with <code>#include &quot;sibling.h&quot;</code> now has that sibling embedded too. The same sources still build unchanged in a stock Arduino IDE.</li>
+  <li><strong>Trailing comments on the directive are accepted</strong> — <code>#includelocal &quot;x.h&quot;  // notes</code> used to be skipped silently.</li>
+  <li><strong>Companion files may live in subfolders</strong> — a bare <code>#includelocal &quot;foo.h&quot;</code> is found anywhere under the sketch folder, so split <code>inc/</code> + <code>src/</code> layouts pair up automatically. Recognised extensions are <code>.h/.hpp/.hh/.hxx</code> and <code>.cpp/.c/.cc/.cxx</code>.</li>
+  <li><strong>Each file is embedded exactly once</strong>, and include cycles end safely.</li>
+  <li><strong>Failures are caught before the server is contacted</strong> — a missing file, an ambiguous file name or a malformed directive stops the compile in the Loader with a message naming the candidates.</li>
+</ul>
+
+<ul>
+  <li><strong>Cursor position remembered per tab</strong> <em>(Jul 2026)</em> — each editor tab restores its cursor position when you switch back to it.</li>
+</ul>
+
+<ul>
+  <li><strong>Find dialog cleanup</strong> <em>(Jul 2026)</em> — closing the Find dialog clears left-over search highlighting and removes the Dictionary filter.</li>
+</ul>
+
+<ul>
+  <li><strong>Keyboard tab navigation</strong> <em>(Aug 2026)</em> — <strong>Ctrl+,</strong> and <strong>Ctrl+.</strong> move to the previous and next editor tab in the active pane, wrapping around at either end and returning keyboard focus to the editor.</li>
+</ul>
+
+<hr>
+
+<h2 id="compile-build-server">Compile &amp; Build Server</h2>
+
+<ul>
+  <li><strong>Board type sent to compiler</strong> <em>(Mar 2026)</em> — the selected board type is passed to the build server, so it can build for the target hardware.</li>
+</ul>
+
+<ul>
+  <li><strong>Improved compile error display</strong> <em>(Mar 2026)</em> — better parsing of errors and warnings from the build server, with more accurate line numbers.</li>
+</ul>
+
+<ul>
+  <li><strong><code>#define SIMSTACKTYPE</code> board check</strong> <em>(May 2026)</em> — if the sketch declares <code>#define SIMSTACKTYPE</code>, the Loader compares it to the selected board before compiling and shows a clear error if they don't match. Sketches without the define compile as before.</li>
+</ul>
+
+<ul>
+  <li><strong>Cancel Build</strong> <em>(Jun 2026)</em> — compile jobs can be cancelled mid-flight without restarting the app.</li>
+</ul>
+
+<ul>
+  <li><strong>Error line numbers mapped back to the embedded file</strong> <em>(Jul 2026)</em> — a compile error inside a file brought in by <code>#includelocal</code> names that file and its real line number (for example <code>SimST7789.cpp:47</code>) rather than a shifted line in the <code>.ino</code>.</li>
+</ul>
+
+<ul>
+  <li><strong>Dictionary settings fix</strong> <em>(Oct 2026, v6.97)</em> — the data dictionary no longer turns itself on with a bogus file when an older <code>Loader.ini</code> lacks its settings, and a fresh install no longer fails to save its settings.</li>
+</ul>
+
+<ul>
+  <li><strong>Board-type check ignores comments</strong> <em>(Dec 2026, v7.08)</em> — <code>#define SIMSTACKTYPE Digital v1   // Digital board</code> now matches the board <strong>Digital v1</strong>; a trailing <code>//</code> or <code>/* */</code> comment used to be read as part of the name and gave a false <em>Board Type Mismatch</em>. A <code>SIMSTACKTYPE</code> line with no name is no longer checked, and the check no longer reads the next line of the sketch as the board name.</li>
+</ul>
+
+<hr>
+
+<h2 id="syntax-highlighting">Syntax Highlighting</h2>
+
+<p>Syntax highlighting went from a compiled, hard-to-change system to one driven by
+a JSON file anyone can edit.</p>
+
+<ul>
+  <li><strong>Syntax highlighting v2</strong> <em>(Feb 2026, v5.0)</em> — updated highlighting for comments, strings, numbers, operators and preprocessor directives. Data dictionary variable names are highlighted in their own colour.</li>
+</ul>
+
+<ul>
+  <li><strong>Keywords moved to <code>keywords.json</code></strong> <em>(Mar 2026)</em> — all syntax keywords are loaded from a JSON file at runtime, so they can change without a new Loader. A companion <strong>TokenMaker Generator</strong> app and its guide are in the <code>SyntaxHighlighting/</code> folder.</li>
+</ul>
+
+<ul>
+  <li><strong>Global variable keyword fix</strong> <em>(Mar 2026)</em> — global variable declarations are no longer missing from the highlighted keyword set.</li>
+</ul>
+
+<ul>
+  <li><strong>Keyword list updates</strong> <em>(Mar, May 2026)</em> — refreshed twice for changes to the SimStack API.</li>
+</ul>
+
+<ul>
+  <li><strong>Keyword set trimmed to the real SimStack API</strong> <em>(Aug 2026)</em> — regenerated from the current SimStack libraries, dropping around 1,700 stray internal and third-party Arduino names (for example <code>EEPROMClass</code>, <code>BridgeClass</code>), so only genuine SimStack API names are highlighted.</li>
+</ul>
+
+<hr>
+
+<h2 id="claude-ai-assistant">Claude AI Assistant</h2>
+
+<ul>
+  <li><strong>Integrated AI chat panel</strong> <em>(Feb 2026, v5.0)</em> — a Claude-powered assistant opens as a draggable editor tab alongside your code, using your own Anthropic API key (stored encrypted). Turn it on with <code>enableClaudeAI</code> in <code>Loader.ini</code>.</li>
+</ul>
+
+<ul>
+  <li><strong>Conversation persistence</strong> <em>(Feb 2026, v5.0; fixed Mar 2026)</em> — conversations are saved after each answer and restored on the next launch, with several named conversations. A March fix stopped history being lost after a theme change.</li>
+</ul>
+
+<ul>
+  <li><strong>Cleaner API context</strong> <em>(Aug 2026)</em> — the assistant's class index and API reference were regenerated from the current SimStack libraries, so it works from the real SimStack API rather than incidental library internals.</li>
+</ul>
+
+<ul>
+  <li><strong>Current Claude models</strong> <em>(Oct 2026, v6.97)</em> — Opus 5.5 (default), Sonnet 5.5 and Haiku 5.5, set in <code>Loader.ini</code> and remembered; longer answers; clear notes when an answer is cut off or a request is declined.</li>
+</ul>
+
+<ul>
+  <li><strong>Correct Q-code direction</strong> <em>(Oct 2026, v7.00)</em> — the assistant's notes now give one direction for the board Q-code API: <code>Qf</code> to the board, <code>Qt</code> from it.</li>
+</ul>
+
+<ul>
+  <li><strong>X-Plane reference</strong> <em>(Nov 2026)</em> — the X-Plane notes, previously a placeholder, are now a full reference: the Switch's two X-Plane interfaces, the data dictionary rules for X-Plane, how to hold a command, and a complete example sketch.</li>
+</ul>
+
+<hr>
+
+<h2 id="terminal-serial">Terminal &amp; Serial</h2>
+
+<ul>
+  <li><strong>Terminal overflow fix</strong> <em>(Mar 2026)</em> — the serial and network terminal windows no longer jump or blank when their output exceeds the buffer.</li>
+</ul>
+
+<ul>
+  <li><strong>Colour-coded console</strong> <em>(Mar 2026)</em> — when several compile, upload or Git operations run at once, each gets its own colour in the console.</li>
+</ul>
+
+<ul>
+  <li><strong>Telnet exit fix</strong> <em>(Apr 2026)</em> — a telnet session now releases the connection on exit.</li>
+</ul>
+
+<ul>
+  <li><strong>STM32 serial and terminal compatibility</strong> <em>(Jun 2026)</em> — fixed reliability issues with the serial monitor and terminal monitor on STM32 boards.</li>
+</ul>
+
+<ul>
+  <li><strong>VT100 terminal compatibility</strong> <em>(Jun 2026)</em> — the terminal monitor correctly handles VT100 escape sequences, preventing garbled output.</li>
+</ul>
+
+<ul>
+  <li><strong>Network terminal lockup fix</strong> <em>(Jul 2026)</em> — closing the network terminal, pressing Exit or disconnecting could freeze the whole application. The terminal now always closes cleanly.</li>
+</ul>
+
+<ul>
+  <li><strong>Dropped connection detection</strong> <em>(Jul 2026)</em> — a board that loses power is detected within about 20 seconds instead of showing &quot;Connected&quot; forever. The drop is marked with a <code>Connection lost</code> line and the existing output is kept.</li>
+</ul>
+
+<ul>
+  <li><strong>Clearer terminal connection errors</strong> <em>(Jul 2026)</em> — a failed connection reports the host, port and reason in the terminal window, and connecting with no IP address set gives a clear message.</li>
+</ul>
+
+<ul>
+  <li><strong>Repeated connect attempts guarded</strong> <em>(Jul 2026)</em> — pressing Connect again while an attempt is in progress no longer leaves an orphaned attempt running.</li>
+</ul>
+
+<ul>
+  <li><strong>Serial Monitor at 115200 baud</strong> <em>(Oct 2026, v6.97)</em> — matches the speed every SimStack board uses (it was 112500, which could garble characters).</li>
+</ul>
+
+<hr>
+
+<h2 id="security-privacy-auto-update">Security, Privacy &amp; Auto-update</h2>
+
+<p>The self-update went from unsigned downloads to a signed, hash-checked process
+that will only install a newer version of this app. Diagnostic logging gained a
+consent notice, a Name requirement, and controls over the update check. Test an
+update from the website and turning logging off and on.</p>
+
+<ul>
+  <li><strong>Code protection</strong> <em>(Feb 2026, v5.0)</em> — protection measures added to the distributed build.</li>
+</ul>
+
+<ul>
+  <li><strong>Auto-update signature verification</strong> <em>(May 2026)</em> — update packages are verified with an RSA-SHA256 signature against the embedded Simulator Solutions certificate, plus a SHA-256 hash per file, before any file is replaced.</li>
+</ul>
+
+<ul>
+  <li><strong>Central logging</strong> <em>(Jun 2026)</em> — the Loader reports key events to the central Simulator Solutions logging service, using a one-time seed token that it exchanges for its own token.</li>
+</ul>
+
+<ul>
+  <li><strong>Privacy notice for diagnostic logging</strong> <em>(Jul 2026)</em> — a notice lists exactly what is sent, and <strong>nothing is transmitted until it is accepted</strong>. Declining switches logging off and it stays off; ticking <em>Enable logging</em> always shows the notice again. Existing installations see it once.</li>
+</ul>
+
+<ul>
+  <li><strong>Update check tolerates three-part version numbers</strong> <em>(Aug 2026)</em> — a three-part version on the server (for example <code>6.90.1</code>) no longer makes the update check fail silently; versions are compared part by part.</li>
+</ul>
+
+<ul>
+  <li><strong>&quot;Enable Updates&quot; control, tied to logging</strong> <em>(Aug 2026)</em> — a new <strong>Enable Updates</strong> checkbox controls the automatic update check. Update checks only run while logging is on, so the checkbox is greyed out while logging is off, and <strong>Help ▸ Check for Updates…</strong> explains why instead of doing nothing.</li>
+</ul>
+
+<ul>
+  <li><strong>Self-update works on Windows</strong> <em>(Sep 2026, v6.95)</em> — the update no longer fails to replace the program file it is running from; a file in use is explained clearly.</li>
+</ul>
+
+<ul>
+  <li><strong>Installation check at start-up</strong> <em>(Sep 2026, v6.95; removed Oct 2026, v7.05)</em> — a check that stopped start-up when <code>license.key</code>, <code>license.txt</code> or an <code>.ico</code> was missing. The Loader has no licensing, so the check was removed and these files are no longer needed to start.</li>
+</ul>
+
+<ul>
+  <li><strong>Signed updates required</strong> <em>(Oct 2026, v6.97)</em> — an update with no signature, or with a file it cannot check, is refused before anything is installed.</li>
+</ul>
+
+<ul>
+  <li><strong>Updates tied to this app and version</strong> <em>(Oct 2026, v7.01)</em> — an update is refused when the package is for another app, does not state its version, is not the version offered, or is not newer than the installed version. This blocks downgrades and packages meant for another program.</li>
+</ul>
+
+<ul>
+  <li><strong>Central logging needs a Name</strong> <em>(Oct 2026, v7.02–v7.03)</em> — logging identifies your site by the <strong>Customer Email</strong> on the Settings tab. If it is blank when logging is on or being turned on, the Loader asks for it; Cancel leaves logging off.</li>
+</ul>
+
+<ul>
+  <li><strong>Update windows look like Windows</strong> <em>(Oct 2026, v7.04)</em> — the update progress window and its error dialog use the normal Windows style.</li>
+</ul>
+
+<ul>
+  <li><strong>Update check uses the new update server</strong> <em>(Dec 2026, v7.08 hotfix)</em> — the check reads the GitHub Pages update server that the release tools publish to, not the old website address (which still advertised 4.0). The address is built in and no longer saved in <code>Loader.ini</code>; a moved address (<code>verurl=</code>) is followed in the same check, and <strong>Visit Website</strong> opens the website.</li>
+</ul>
+
+<hr>
+
+<h2 id="documentation">Documentation</h2>
+
+<p>The bundled guides were brought up to the Simulator Solutions documentation
+standard, and a new User Guide and Technical Manual replaced the 2024 manual.</p>
+
+<ul>
+  <li><strong>End-user guides rewritten in Simplified Technical English</strong> <em>(Aug 2026)</em> — the Claude AI, TokenMaker Generator and GitHub customer setup guides were rewritten in ASD-STE100 Simplified Technical English. Markdown is the source of each guide and the HTML is generated from it.</li>
+</ul>
+
+<ul>
+  <li><strong>Repository housekeeping</strong> <em>(Aug 2026)</em> — build output, the <code>store/</code> packaging folder, compiled <code>.hex</code> files, the NetBeans private folder and the generated <code>manifest.mf</code> are no longer tracked in version control. This has no effect on how the installed app runs.</li>
+</ul>
+
+<ul>
+  <li><strong>New User Guide and Technical Manual</strong> <em>(Oct 2026, v6.96–v6.97)</em> — a <em>SimStack Loader - User Guide</em> with current screenshots replaces the 2024 manual, alongside a new <em>Technical Manual</em>; the Claude AI, GitHub set-up and TokenMaker guides were rewritten and checked against the code.</li>
+</ul>
+
+<ul>
+  <li><strong>Test routine chapters</strong> <em>(Oct 2026, v6.98–v6.99)</em> — the User Guide covers both the original FTR (AVR boards, used from a terminal) and FTRWeb (Foundation v6 and later, used from a browser), how to load your own code onto a board running either one, and the Web Test Routine (WTR) browser test page for AVR boards.</li>
+</ul>
+
+<hr>
+
+<h2 id="ui-general">UI &amp; General</h2>
+
+<ul>
+  <li><strong>Custom command on code send</strong> <em>(Jan 2026)</em> — a configurable network command can be sent to other boards when a firmware upload completes, for example to force a reboot of dependent hardware.</li>
+</ul>
+
+<ul>
+  <li><strong>Network stability fix</strong> <em>(Feb 2026)</em> — fixed a crash when sending a network command before the connection to the Switch was ready.</li>
+</ul>
+
+<ul>
+  <li><strong>Theme switching fix</strong> <em>(Mar 2026)</em> — open editor tabs no longer keep stale syntax highlighting after a theme change.</li>
+</ul>
+
+<ul>
+  <li><strong>Board selection no longer takes keyboard focus</strong> <em>(Jul 2026)</em> — after a compile, focus used to land on the Board dropdown, so the next arrow key silently changed the active board. The Board and Git repository dropdowns are now mouse-driven only.</li>
+</ul>
+
+<ul>
+  <li><strong>Wording and shortcut fixes</strong> <em>(Oct 2026, v6.97)</em> — Ctrl+Alt+S is <em>Save File As</em> only; corrected the splash title, About box, Rescan tooltip, two error titles and the privacy notice.</li>
+</ul>
+
+<ul>
+  <li><strong>Window no longer opens off-screen</strong> <em>(Oct 2026, v7.07)</em> — closing the Loader while minimised saved an off-screen position, so the next start showed only a flashing taskbar button. The position is now saved only when the window is not minimised, and a saved position that is not on a connected monitor opens the window centred.</li>
+</ul>
+
+<hr>
+
+<p><em>Version numbering: the version goes up by 0.01 with each released change. Major jumps (v4 → v5, v5 → v6, v6 → v7) mark milestone releases. Since the v6.97 snapshot, the areas to test are Git (main-branch rule and Pull), Security &amp; Auto-update (app/version binding, no licence file), the off-screen window fix and the <code>SIMSTACKTYPE</code> comment handling.</em></p>
+
+
+
+</body>
+</html>

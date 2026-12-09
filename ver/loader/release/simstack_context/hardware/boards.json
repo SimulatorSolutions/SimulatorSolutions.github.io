@@ -1,0 +1,103 @@
+{
+  "stack_limits": {
+    "combined_io_max": 132,
+    "notes": "Combined total inputs + outputs across all boards in a single stack is limited to ~132. Complex code may reduce this."
+  },
+  "pin_hardware": {
+    "inputs": {
+      "chip_family": "MCP23S17",
+      "bus": "SPI",
+      "pins_per_chip": 16,
+      "notes": "Digital inputs are driven by MCP23S17 I/O expanders. Pin indices in PSXSwitch Inputs[] arrays refer to positions in the MCP23S17 chip banks, not to Arduino pin numbers."
+    },
+    "outputs": {
+      "chip_family": "TLC5940",
+      "bus": "SPI",
+      "channels_per_chip": 16,
+      "resolution_bits": 12,
+      "pwm_range": "0-4095",
+      "notes": "Digital outputs are driven by TLC5940 16-channel PWM chips. Pin indices in PSXOutput Outputs[] arrays refer to TLC5940 channel positions, not to Arduino pin numbers."
+    },
+    "important": "Input pin indices and output pin indices are INDEPENDENT namespaces on different chips. Inputs[0] and Outputs[0] are different physical pins with no conflict. Never flag Inputs[N]/Outputs[N] overlap as an issue when reviewing code."
+  },
+  "boards": [
+    {
+      "name": "Foundation",
+      "role": "mandatory base board (one per stack)",
+      "mcu": "ATmega328p",
+      "flash_kb": 32,
+      "ram_kb": 2,
+      "network": "WIZnet Ethernet: W5100 (default build) or W5500 (w5500 build) - same sketch, different Ethernet library",
+      "digital_inputs": 16,
+      "outputs": 8,
+      "analog_inputs": 8,
+      "advanced_io": "up to 5 additional advanced I/O on SPI expansion",
+      "features": [
+        "SWITCHES",
+        "CBS",
+        "ROTENC",
+        "ANALOG",
+        "LIGHTS",
+        "DISPLAYS",
+        "NOTIFY_VARS",
+        "DEBOUNCE"
+      ],
+      "features_note": "These are the real feature-flag #defines tested in PSXCommon.h. OUTPUTS, LED_SEGMENTS and SERVOS are NOT flags (no #ifdef anywhere in the libraries); 7-segment displays and servos/gauges use SETUP_7SEGMENT_DISPLAY / SETUP_DRIVE instead.",
+      "power": {
+        "logic_v_min": 7,
+        "logic_v_max": 32,
+        "output_v_max": 32,
+        "supply_fuse_a": 10,
+        "output_fuse_a": 3,
+        "analog_v_max": 5
+      },
+      "jumpers": {
+        "LK1_LK8": "per-output HI/LO switching (LK1=Output 1 … LK8=Output 8) on Rev 4 boards",
+        "LK10": "auto-reset feature (Rev 4 only; omit jumper to disable)"
+      },
+      "revision_notes": [
+        "Rev 3: LK1-LK8 labels are REVERSED (LK1 actually controls Output 8). Corrected in Rev 4.",
+        "Rev 4: added LK10 auto-reset jumper, moved jumpers for heat dissipation, D9 diode changed to surface mount."
+      ],
+      "notes": "Generalist base board. RAM-constrained — enable only the feature flags you actually use. Analog inputs must not exceed 5V (not the 32V output rating)."
+    },
+    {
+      "name": "Output",
+      "role": "stackable output expansion",
+      "outputs_per_board": 16,
+      "max_stacked": 7,
+      "max_outputs_total": 120,
+      "power": {
+        "output_v_max": 32,
+        "supply_fuse_a": 10,
+        "output_fuse_a": 3
+      },
+      "jumpers": {
+        "LK1_LK16": "per-output HI/LO switching (LK1=Output 1 … LK16=Output 16) on Rev 4 boards"
+      },
+      "revision_notes": [
+        "Rev 3: LK1-LK16 labels are REVERSED. Corrected in Rev 4."
+      ],
+      "wiring_notes": [
+        "Must solder wires from the chosen Voltage Supply bus (V1/V2/V3) on the Foundation board to the corresponding OP-1-4 PWR / OP-5-8 PWR / OP-9-12 PWR / OP-13-16 PWR holes on the underside of each Output board.",
+        "Each Voltage Supply bus is fused at 10 A — do NOT bypass or upsize."
+      ],
+      "notes": "Up to 7 Output boards can be stacked on one Foundation board for 112 additional outputs (8 on Foundation + 112 = 120 total in a maximum stack)."
+    },
+    {
+      "name": "Input",
+      "role": "stackable input expansion",
+      "digital_inputs_per_board": 32,
+      "max_stacked": 4,
+      "max_inputs_total": 128,
+      "jumpers": {
+        "LK1_LK5": "set board index within the stack (1st, 2nd, 3rd, 4th) — see Systems Manual for the pattern"
+      },
+      "constraints": [
+        "DO NOT connect powered devices to Input channels — they are ground-switching inputs only.",
+        "On a 4th stacked Input board, inputs 17–32 are UNUSABLE (hardware limitation). Only inputs 1–16 are addressable."
+      ],
+      "notes": "Up to 4 Input boards can be stacked for a theoretical 128 inputs, but see the 4th-board constraint."
+    }
+  ]
+}

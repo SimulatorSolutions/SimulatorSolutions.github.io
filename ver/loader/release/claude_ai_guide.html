@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude AI Assistant - User Guide</title>
+<style>
+  body { font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+  h1 { color: #1a5276; border-bottom: 2px solid #1a5276; padding-bottom: 8px; }
+  h2 { color: #2c3e50; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { color: #34495e; }
+  h4 { color: #4a6278; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.95em; }
+  img { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  pre { background: #f4f4f4; padding: 14px; border-radius: 5px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.9em; border: 1px solid #ddd; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  .note { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin: 12px 0; }
+  .callout-tip { background: #eafaf1; border-left: 4px solid #27ae60; padding: 10px 14px; margin: 12px 0; }
+  .callout-warning { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin: 12px 0; }
+  .callout-caution { background: #fdedec; border-left: 4px solid #e74c3c; padding: 10px 14px; margin: 12px 0; }
+  .callout-step { background: #eaf2f8; border-left: 4px solid #2980b9; padding: 10px 14px; margin: 12px 0; }
+  .callout-info { background: #eaf2f8; border-left: 4px solid #2980b9; padding: 10px 14px; margin: 12px 0; }
+  /* Block content nested inside a callout: keep it tight to the box. A heading in here is a
+     label, not a page section, so it drops the section border and the big top margin. */
+  .callout > :first-child { margin-top: 0; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout h1, .callout h2, .callout h3, .callout h4, .callout h5, .callout h6 {
+    margin: 10px 0 6px; border-bottom: none; padding-bottom: 0; font-size: 1.05em; }
+  .callout table, .callout pre { margin: 8px 0; }
+  .callout blockquote, .callout .callout { margin: 8px 0; }
+  .filepath { color: #7d3c98; }
+  a { color: #2980b9; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 24px 0; }
+  s { color: #999; }
+</style>
+</head>
+<body>
+
+<h1 id="claude-ai-assistant-user-guide">Claude AI Assistant - User Guide</h1>
+
+<h2 id="contents">Contents</h2>
+<ul>
+  <li><a href="#claude-ai-assistant-user-guide">Claude AI Assistant - User Guide</a><ul>
+  <li><a href="#1-about-the-assistant">1. About the assistant</a><ul>
+  <li><a href="#what-the-assistant-can-do">What the assistant can do</a></li>
+  <li><a href="#who-this-guide-is-for">Who this guide is for</a></ul>
+</li>
+  <li><a href="#2-what-you-need">2. What you need</a></li>
+  <li><a href="#3-get-an-api-key">3. Get an API key</a></li>
+  <li><a href="#4-turn-on-the-assistant">4. Turn on the assistant</a></li>
+  <li><a href="#5-use-the-chat-panel">5. Use the chat panel</a><ul>
+  <li><a href="#open-the-panel">Open the panel</a></li>
+  <li><a href="#enter-your-api-key-the-first-time">Enter your API key the first time</a></li>
+  <li><a href="#ask-a-question">Ask a question</a></li>
+  <li><a href="#use-a-code-suggestion">Use a code suggestion</a></li>
+  <li><a href="#the-toolbar">The toolbar</a></li>
+  <li><a href="#choose-a-model">Choose a model</a></li>
+  <li><a href="#manage-conversations">Manage conversations</a></ul>
+</li>
+  <li><a href="#6-what-claude-sees">6. What Claude sees</a><ul>
+  <li><a href="#what-goes-into-every-request">What goes into every request</a></li>
+  <li><a href="#the-context-library">The context library</a></li>
+  <li><a href="#add-your-own-notes">Add your own notes</a></li>
+  <li><a href="#correct-a-repeated-mistake">Correct a repeated mistake</a></li>
+  <li><a href="#regenerate-the-api-reference">Regenerate the API reference</a></ul>
+</li>
+  <li><a href="#7-privacy-and-security">7. Privacy and security</a></li>
+  <li><a href="#8-cost">8. Cost</a></li>
+  <li><a href="#9-tips-for-good-answers">9. Tips for good answers</a></li>
+  <li><a href="#10-troubleshooting">10. Troubleshooting</a></li>
+  <li><a href="#11-glossary">11. Glossary</a></li>
+</ul>
+</li>
+</ul>
+
+
+<p><strong>Version:</strong> Loader v6.95 - 2.0 (2026-10-08)</p>
+
+<h2 id="1-about-the-assistant">1. About the assistant</h2>
+
+<p>The Loader has a built-in chat panel that connects to <strong>Claude</strong>, the AI model from Anthropic. You type a question in plain English and Claude answers in the panel. Before each question goes out, the Loader adds the sketch you are working on and a set of SimStack reference notes, so Claude answers with SimStack knowledge rather than general Arduino guesses.</p>
+
+<p>Think of it as a colleague who has read the SimStack library headers and sits next to you while you code. You can ask it to explain a class, find why a switch does not read, write a new output block, or review a sketch before you upload it. It does not change your files: you read its answer, then copy the parts you want into your editor.</p>
+
+<h3 id="what-the-assistant-can-do">What the assistant can do</h3>
+
+<table>
+<tr><th>Task</th><th>Example question</th></tr>
+<tr><td>Explain a SimStack concept</td><td><em>&quot;Explain what the NOTIFY_VARS section does.&quot;</em></td></tr>
+<tr><td>Write new code</td><td><em>&quot;Add an LED output that flashes when switch 3 is pushed.&quot;</em></td></tr>
+<tr><td>Find a fault</td><td><em>&quot;The switch on pin 8 always reads HIGH. What is wrong with this setup?&quot;</em></td></tr>
+<tr><td>Review a sketch</td><td><em>&quot;Check this sketch and report anything that will not compile.&quot;</em></td></tr>
+<tr><td>Explain a compile or upload error</td><td><em>&quot;Why did the last compile fail?&quot;</em> (Claude also gets the recent console output - see section 6)</td></tr>
+</table>
+
+<h3 id="who-this-guide-is-for">Who this guide is for</h3>
+
+<p>This guide is for Loader users who write or maintain SimStack sketches and want to use the assistant. The last three parts of section 6 are for people who maintain the SimStack reference notes (the <em>context library</em>).</p>
+
+<h2 id="2-what-you-need">2. What you need</h2>
+
+<ul>
+  <li><strong>Loader v6.95</strong> (this guide). The assistant has been in the Loader since v5.13; older versions differ in detail.</li>
+  <li><strong>An Anthropic API account with credit.</strong> Section 3 tells you how to make one.</li>
+  <li><strong>An internet connection</strong> from the PC that runs the Loader.</li>
+</ul>
+
+<div class="callout note">The assistant uses the <strong>Anthropic developer API</strong> at <code>api.anthropic.com</code>. This is a separate product from a Claude Pro, Max or Team subscription at claude.ai. A claude.ai subscription does not give you API access, and you cannot sign in to the Loader with it. The API is pay-as-you-go: you buy credit and each question uses a small amount of it.</div>
+
+<h2 id="3-get-an-api-key">3. Get an API key</h2>
+
+<p>An <strong>API key</strong> is a long secret string that identifies your Anthropic account to the API. The Loader sends it with every question so that Anthropic knows which account to charge.</p>
+
+<ol>
+  <li>Go to <a href="https://console.anthropic.com">console.anthropic.com</a> and make an account (email or Google sign-in).</li>
+  <li>Add credit. Open <strong>Settings &gt; Billing</strong> (<a href="https://console.anthropic.com/settings/billing">direct link</a>) and buy a small amount of credit to start.</li>
+  <li>Make a key. Open <strong>Settings &gt; API Keys</strong> (<a href="https://console.anthropic.com/settings/keys">direct link</a>), click <strong>Create Key</strong>, and give it a name you will recognise, for example <code>Loader IDE</code>.</li>
+  <li>Copy the key. It starts with <code>sk-ant-</code>. Keep it somewhere safe - the console shows it only once.</li>
+</ol>
+
+<div class="callout callout-tip">While you are in the console, set a monthly spend limit in the console's limits settings. Then a mistake cannot run up an unexpected bill.</div>
+
+<p>The Anthropic console layout changes from time to time. If a menu name above does not match, look for <em>Billing</em> and <em>API Keys</em> in the console's settings.</p>
+
+<h2 id="4-turn-on-the-assistant">4. Turn on the assistant</h2>
+
+<p>The assistant is off by default. It is controlled by one setting in <code>Loader.ini</code>, the Loader's settings file, which is in the Loader working folder (normally the folder that holds <code>Loader.jar</code>).</p>
+
+<ol>
+  <li>Close the Loader. (The Loader rewrites <code>Loader.ini</code> when it exits, so an edit made while it runs can be lost.)</li>
+  <li>Open <code>Loader.ini</code> in a text editor.</li>
+  <li>Add the line <code>enableClaudeAI=true</code>, or change the existing <code>enableClaudeAI</code> line to <code>true</code>.</li>
+  <li>Save the file and start the Loader.</li>
+</ol>
+
+<p>When the assistant is on, you see two new controls:</p>
+
+<table>
+<tr><th>Control</th><th>Where</th></tr>
+<tr><td>A Claude icon button (tooltip <em>Launch Claude AI Assistant</em>)</td><td>At the right end of the main editor toolbar</td></tr>
+<tr><td><strong>Launch Claude AI</strong> (<code>Ctrl+Alt+L</code>)</td><td>In the <strong>Action</strong> menu</td></tr>
+</table>
+
+<p>To turn the assistant off again, set <code>enableClaudeAI=false</code> the same way.</p>
+
+<h2 id="5-use-the-chat-panel">5. Use the chat panel</h2>
+
+<h3 id="open-the-panel">Open the panel</h3>
+
+<p>Click the Claude toolbar button, or select <strong>Action &gt; Launch Claude AI</strong> (<code>Ctrl+Alt+L</code>). The chat opens as an editor tab named <strong>Claude AI</strong>, next to your code tabs. If the tab is already open, the Loader brings it to the front.</p>
+
+<div class="callout callout-tip">Drag the <strong>Claude AI</strong> tab to the right edge of the editor area to split the view. You then see your sketch and the chat side by side, which makes it easy to follow a suggestion line by line.</div>
+
+<p>The panel has three parts: a toolbar across the top, the conversation in the middle, and an input box with <strong>Send</strong> and <strong>Stop</strong> buttons at the bottom.</p>
+
+<h3 id="enter-your-api-key-the-first-time">Enter your API key the first time</h3>
+
+<p>The first time you send a message, the Loader asks: <em>Enter your Anthropic API key (starts with sk-ant-)</em>. Paste your key and click <strong>OK</strong>. The Loader rejects a key that does not start with <code>sk-ant-</code>.</p>
+
+<p>The Loader encrypts the key and saves it in a file named <code>claude.key</code> in the Loader working folder. You do not need to enter it again on this PC. Section 7 explains how well that file is protected.</p>
+
+<h3 id="ask-a-question">Ask a question</h3>
+
+<ol>
+  <li>Make the sketch you want help with the active editor tab.</li>
+  <li>Type your question in the input box.</li>
+  <li>Click <strong>Send</strong>, or press <code>Ctrl+Enter</code>. (<code>Enter</code> on its own starts a new line in the input box.)</li>
+</ol>
+
+<p>While Claude works, the conversation shows an animated <em>Thinking...</em> line. The answer then appears under <strong>Claude:</strong>. Code in the answer shows in dark code blocks.</p>
+
+<p>To cancel a question that is taking too long, click <strong>Stop</strong>. The Loader stops waiting and discards the answer.</p>
+
+<h3 id="use-a-code-suggestion">Use a code suggestion</h3>
+
+<p>There is no button that writes Claude's code into your sketch. (An earlier <em>Apply to Editor</em> feature was removed because it sometimes picked the wrong code block.) To use a suggestion:</p>
+
+<ol>
+  <li>Select the code in the chat and copy it (<code>Ctrl+C</code>).</li>
+  <li>Paste it into your editor tab.</li>
+  <li>Read it before you compile. Claude is usually right about SimStack, but not always - check pin numbers, variable names and anything it says &quot;should&quot; work.</li>
+</ol>
+
+<p>Claude is told to give the complete modified code, so a suggestion is usually a whole block or sketch that you can paste in place.</p>
+
+<h3 id="the-toolbar">The toolbar</h3>
+
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td><strong>New</strong></td><td>Starts a new, empty conversation. The current conversation is already saved, so you can return to it.</td></tr>
+<tr><td>Conversation list</td><td>Drop-down list of your saved conversations, newest first. Select one to reopen it.</td></tr>
+<tr><td><strong>Rename</strong></td><td>Gives the current conversation a new name. By default a conversation is named after the first 40 characters of its first message.</td></tr>
+<tr><td><strong>Clear</strong></td><td>Deletes the current conversation (after you confirm) and gives you an empty chat. This cannot be undone.</td></tr>
+<tr><td><strong>Settings</strong></td><td>Opens a small dialog with <strong>Reset API Key</strong> (deletes the saved key; the Loader asks for a key again on your next message) and <strong>Reload Context Library</strong> (same as the next button, and also shows a summary of what was loaded).</td></tr>
+<tr><td><strong>Reload Context</strong></td><td>Reads the <code>simstack_context</code> folder again, so Claude picks up files you added or changed without a restart of the Loader.</td></tr>
+<tr><td><strong>Include All Open Tabs</strong></td><td>When ticked, Claude gets the text of every open editor tab, not only the active one. Use it for a sketch that is split over several files.</td></tr>
+<tr><td><strong>Model</strong></td><td>Selects which Claude model answers. See the next table.</td></tr>
+<tr><td><strong>Tokens</strong></td><td>An estimate of how big the next request will be, shown as <em>Tokens: ~used/200K</em>. See section 8.</td></tr>
+</table>
+
+<h3 id="choose-a-model">Choose a model</h3>
+
+<p>The <strong>Model</strong> list has three entries as standard. The Loader remembers the one you chose last.</p>
+
+<table>
+<tr><th>Model in the list</th><th>What it is</th><th>When to use it</th></tr>
+<tr><td><code>claude-opus-5-5</code> (default)</td><td>Claude Opus 5.5. The most capable model in the list.</td><td>Fault-finding, code reviews, design questions, anything that needs careful reasoning.</td></tr>
+<tr><td><code>claude-sonnet-5-5</code></td><td>Claude Sonnet 5.5. Fast and capable, and costs about half as much as Opus.</td><td>Everyday questions and edits.</td></tr>
+<tr><td><code>claude-haiku-5-5</code></td><td>Claude Haiku 5.5. The smallest and fastest; costs much less per token.</td><td>Quick look-ups and simple, well-defined edits.</td></tr>
+</table>
+
+<p>The list comes from <code>Loader.ini</code>: <code>claudeModels</code> holds the model names, separated by commas (the first is the default), and <code>claudeModel</code> holds the one in use. When Anthropic releases new models, Simulator Solutions can update the list there without a new Loader.</p>
+
+<p>If Claude declines a request (Anthropic's safety checks can occasionally refuse one), the panel says so. For the Opus and Sonnet models the Loader first lets Anthropic retry the request on a suitable fallback model automatically.</p>
+
+<h3 id="manage-conversations">Manage conversations</h3>
+
+<p>The Loader saves the conversation automatically after each answer, and reopens your most recent conversation the next time you open the panel.</p>
+
+<ul>
+  <li>To start on a new topic, click <strong>New</strong>. A fresh conversation keeps Claude focused and costs less, because the old messages are not sent again.</li>
+  <li>To go back to an earlier conversation, select it in the conversation list.</li>
+  <li>To delete one, open it and click <strong>Clear</strong>.</li>
+</ul>
+
+<p>Each conversation is a JSON file in the <code>claude_conversations</code> folder in the Loader working folder. The same folder holds <code>_index.json</code>, which records the conversation that was last open. To remove all your chat history, close the Loader and delete the folder.</p>
+
+<h2 id="6-what-claude-sees">6. What Claude sees</h2>
+
+<p>Claude does not have your PC, your files or your simulator. It sees only what the Loader puts into each request. Knowing what goes in helps you ask better questions - and tells you what leaves your PC.</p>
+
+<h3 id="what-goes-into-every-request">What goes into every request</h3>
+
+<table>
+<tr><th>Source</th><th>When it is included</th></tr>
+<tr><td><strong>SimStack overview and review rules</strong> (<code>overview.md</code>, <code>reviewing_code.md</code>) and the <strong>class index</strong> (<code>simstack_index.md</code>)</td><td>Always.</td></tr>
+<tr><td><strong>Board facts</strong> for the board selected in the toolbar <strong>Board</strong> list (from <code>simstack_context\hardware\boards.json</code>, plus the Loader's <code>boardtype.json</code>)</td><td>Always, when those files are present.</td></tr>
+<tr><td><strong>Your code</strong></td><td>Always. Normally the active editor tab only. Every open tab is included when <strong>Include All Open Tabs</strong> is ticked, or when your message mentions tabs or files (for example the words <em>tab</em>, <em>file</em>, <em>include</em>, <code>.ino</code>, <code>.cpp</code>, <code>.h</code> or <code>.ini</code>).</td></tr>
+<tr><td><strong>Matching reference notes</strong> from the context library</td><td>When they match your code or your message (see <em>The context library</em> below).</td></tr>
+<tr><td><strong>API reference</strong> for each SimStack class your code uses</td><td>When the class name appears in your code.</td></tr>
+<tr><td><strong>Data Dictionary names</strong></td><td>When the Data Dictionary is turned on (<code>useDictionary=true</code> in <code>Loader.ini</code>).</td></tr>
+<tr><td><strong>Names of <code>#includelocal</code> files</strong></td><td>When your sketch uses <code>#includelocal</code>. Claude gets the file names, not their contents - paste the contents into your message if they matter.</td></tr>
+<tr><td><strong>The last 100 lines of the Loader console</strong></td><td>When your message mentions an error or a build step - for example <em>error</em>, <em>compile</em>, <em>upload</em>, <em>fail</em>, <em>warning</em>, <em>build</em>, <em>problem</em> or <em>wrong</em>.</td></tr>
+<tr><td><strong>Git history</strong> (the 20 most recent commits shown in the Git tab, and the diff or file view open there)</td><td>When your message mentions version control - for example <em>git</em>, <em>commit</em>, <em>change</em>, <em>version</em>, <em>revert</em>, <em>push</em>, <em>pull</em> or <em>diff</em>.</td></tr>
+<tr><td><strong>The conversation so far</strong></td><td>Always, newest messages first, up to the size limit. On a very long conversation the oldest messages are left out.</td></tr>
+</table>
+
+<div class="callout callout-tip">Use this to your advantage. <em>&quot;Why did the upload fail?&quot;</em> automatically gives Claude the console output. <em>&quot;What did I change since the last commit?&quot;</em> gives it the Git view. Open the right file, or the right diff in the Git tab, before you ask.</div>
+
+<h3 id="the-context-library">The context library</h3>
+
+<p>The <strong>context library</strong> is the <code>simstack_context</code> folder in the Loader working folder. It holds Markdown notes about SimStack: sketch structure, simulators, hardware, macros and worked examples. The Loader does not send the whole library each time. Each note declares when it is relevant, and the Loader sends only the notes that match - so a question about a PSX switch does not carry the FSUIPC notes, and a rotary-encoder question does not carry the fire-panel example.</p>
+
+<p>The standard library contains these files:</p>
+
+<table>
+<tr><th>File or folder</th><th>What it holds</th><th>Sent when</th></tr>
+<tr><td><code>README.md</code></td><td>The authoring guide for the library (for people, not for Claude).</td><td>Never - it has no frontmatter block.</td></tr>
+<tr><td><code>overview.md</code></td><td>Sketch structure and custom-code rules.</td><td>Always.</td></tr>
+<tr><td><code>reviewing_code.md</code></td><td>Rules that keep Claude's code reviews accurate.</td><td>Always.</td></tr>
+<tr><td><code>simstack_index.md</code></td><td>One line per SimStack class (generated).</td><td>Always.</td></tr>
+<tr><td><code>simstack_api.md</code></td><td>Full per-class API reference (generated).</td><td>Per class, when the class is in your code.</td></tr>
+<tr><td><code>hardware\boards.json</code></td><td>Board features and limits, and chip facts (MCP23S17 inputs, TLC5940 outputs).</td><td>The entry for the active board.</td></tr>
+<tr><td><code>hardware\io_types.md</code></td><td>Input and output type reference.</td><td>When it matches.</td></tr>
+<tr><td><code>simulators\</code></td><td><code>psx.md</code>, <code>fsuipc.md</code>, <code>prosim.md</code>, plus <code>xplane.md</code> and <code>dsix.md</code>.</td><td>When it matches.</td></tr>
+<tr><td><code>macros\</code></td><td><code>setup.md</code>, <code>loop.md</code>, <code>custom_code.md</code>.</td><td>When it matches.</td></tr>
+<tr><td><code>examples\</code></td><td><code>analog_knob.md</code>, <code>fire_panel.md</code>, <code>irs_selector.md</code>, <code>outflow_gauge.md</code>, <code>rotary_encoder.md</code>.</td><td>When it matches.</td></tr>
+<tr><td><code>wire_api.md</code></td><td>The SimStack TCP wire protocol (the API sketch).</td><td>When it matches.</td></tr>
+</table>
+
+<p>The X-Plane note covers the SimStack Switch's two X-Plane interfaces (X-Plane Direct, and X-Plane Plugin with the SimData plugin), the dictionary rules, and which commands can be held on which interface. The DSix note is still a placeholder: it says what is not yet documented and tells Claude not to guess. If you fly DSix, you can fill it in (see the next part) and share the file with other users.</p>
+
+<div class="callout note">Older Loader versions used one large file, <code>simstack_context.md</code>, in the Loader folder. The Loader no longer reads it. If you still have it, you can delete it.</div>
+
+<h3 id="add-your-own-notes">Add your own notes</h3>
+
+<p>You can add a note without rebuilding or restarting the Loader. Typical reasons: a simulator the standard notes do not cover, a hardware pattern you use a lot, or your own naming conventions.</p>
+
+<p>Every note starts with a <strong>frontmatter block</strong> - a few settings between two <code>---</code> lines that tell the Loader what the note is and when to send it:</p>
+
+<table>
+<tr><th>Setting</th><th>What it means</th></tr>
+<tr><td><code>title</code></td><td>The heading Claude sees for this note.</td></tr>
+<tr><td><code>layer</code></td><td><code>always</code> (sent with every question) or <code>on-demand</code> (sent only when a trigger matches). Keep <code>always</code> for short, essential notes - every word of an <code>always</code> note is paid for on every question.</td></tr>
+<tr><td><code>triggers</code></td><td>A list of conditions. <code>class:</code> matches class names in your code. <code>keyword:</code> matches words in your message (not case-sensitive). <code>feature:</code> matches other names (macros, identifiers) in your code.</td></tr>
+<tr><td><code>weight</code></td><td><code>low</code>, <code>medium</code> or <code>high</code>. When the space for notes is tight, <code>high</code> notes go in first.</td></tr>
+<tr><td><code>tokens_est</code></td><td>Optional. A rough size of the note in tokens (about 4 characters per token). The Loader uses it to fit notes into the space available.</td></tr>
+</table>
+
+<p>To add a note:</p>
+
+<ol>
+  <li>Make a new <code>.md</code> file in the right subfolder, for example <code>simulators\dsix.md</code>.</li>
+  <li>Start the file with a frontmatter block. The example below follows the list.</li>
+  <li>Write the body in plain Markdown: a short introduction, the classes involved, example code, and anything Claude must not get wrong.</li>
+  <li>In the chat panel, click <strong>Reload Context</strong>.</li>
+  <li>Test it: open a sketch that uses one of the trigger classes, or type a message with a trigger keyword, and ask a question that needs the new note.</li>
+</ol>
+
+<pre>---
+title: DSix
+layer: on-demand
+triggers:
+  - class: [DSixSwitch, DSixOutput, DSixAnalog]
+  - keyword: [dsix, d-six]
+weight: medium
+tokens_est: 400
+---</pre>
+
+<p>The full authoring rules (size limits, how to split a large note, good practice) are in <code>simstack_context\README.md</code>.</p>
+
+<h3 id="correct-a-repeated-mistake">Correct a repeated mistake</h3>
+
+<p>Claude sometimes reports a &quot;problem&quot; in correct SimStack code. First check its claim against your code; if you cannot find the problem, tell Claude it is wrong and it will usually correct itself. If the same false report comes back in new conversations, the library is missing a rule:</p>
+
+<ol>
+  <li>Open <code>simstack_context\reviewing_code.md</code>.</li>
+  <li>Add a short rule that names the false report and says what Claude must do instead.</li>
+  <li>Click <strong>Reload Context</strong>.</li>
+</ol>
+
+<p>That file is sent with every question, so the rule takes effect at once.</p>
+
+<h3 id="regenerate-the-api-reference">Regenerate the API reference</h3>
+
+<p><code>simstack_index.md</code> and <code>simstack_api.md</code> are generated from the SimStack Arduino library headers by the <strong>TokenMaker Generator</strong> tool. Do not edit them by hand - the next run replaces them. All the other notes are written by hand and are safe to edit.</p>
+
+<p>To regenerate the two files:</p>
+
+<ol>
+  <li>Start <code>SyntaxHighlighting\dist\TokenMaker Generator.exe</code>.</li>
+  <li>On the <strong>XML / JSON</strong> tab, check that <strong>Library Root Directory</strong> points to the Arduino libraries and that <strong>Output XML File</strong> has a path (the tool always writes the XML first).</li>
+  <li>On the <strong>Claude</strong> tab, set the <strong>Claude AI Context Files</strong> path to the Loader working folder (or to its <code>simstack_context</code> folder) and tick <strong>Generate Context Files</strong>.</li>
+  <li>Click <strong>Scan + Generate</strong>.</li>
+  <li>In the Loader chat panel, click <strong>Reload Context</strong>.</li>
+</ol>
+
+<p>The tool always writes into a <code>simstack_context</code> folder under the path you choose, and makes the folder if needed. The <em>TokenMaker Generator - User Guide</em> (<code>SyntaxHighlighting\tokenmaker_generator_guide.html</code>) explains the other options.</p>
+
+<h2 id="7-privacy-and-security">7. Privacy and security</h2>
+
+<ul>
+  <li><strong>What leaves your PC.</strong> Each question sends your message, your code (as described in section 6), the matching reference notes, and the conversation so far to <code>api.anthropic.com</code> over HTTPS. Depending on your words, it can also send the last 100 console lines and your recent Git history. See the <a href="https://www.anthropic.com/policies/privacy">Anthropic privacy policy</a> for how Anthropic handles API data.</li>
+  <li><strong>Keep private code out.</strong> If a tab holds code you do not want to send, close it, or untick <strong>Include All Open Tabs</strong>, before you ask.</li>
+  <li><strong>The API key file.</strong> <code>claude.key</code> holds your key encrypted with AES-128. The encryption key is built into the Loader, so the file is safe from a casual look but not from a determined person who has a copy of the Loader. Treat <code>claude.key</code> like a password: do not share it, email it or commit it to a repository. If you think it has leaked, delete the key in the Anthropic console and make a new one.</li>
+  <li><strong>Conversation history</strong> stays on your PC, as plain JSON files in the <code>claude_conversations</code> folder.</li>
+  <li><strong>The context library</strong> contains only public library signatures and hand-written guidance. It does not contain your sketches.</li>
+</ul>
+
+<h2 id="8-cost">8. Cost</h2>
+
+<p>You pay Anthropic per <strong>token</strong> - a token is roughly 4 characters of text, counted both for what is sent and for what comes back. Current prices are on the <a href="https://www.anthropic.com/pricing">Anthropic pricing page</a>; your actual use is on the <a href="https://console.anthropic.com/settings/usage">console usage page</a>.</p>
+
+<p>The <strong>Tokens</strong> figure in the toolbar is the Loader's estimate for the next request: the reference notes and your code, the whole conversation so far, and room for the answer. The limit shown (200K) is the Loader's own cap on how much it sends in one request, to keep cost down; it is not a charge.</p>
+
+<p>To keep cost down:</p>
+
+<ul>
+  <li>Click <strong>New</strong> when you change topic. Old messages are then no longer sent with every question.</li>
+  <li>Untick <strong>Include All Open Tabs</strong> when you have many files open and the question is about one of them.</li>
+  <li>Use the Haiku model for simple questions.</li>
+  <li>Set a spend limit in the Anthropic console.</li>
+</ul>
+
+<h2 id="9-tips-for-good-answers">9. Tips for good answers</h2>
+
+<ul>
+  <li><strong>Be specific.</strong> Not <em>&quot;fix my code&quot;</em> but <em>&quot;the switch on pin 8 always reads HIGH&quot;</em>.</li>
+  <li><strong>Ask why, not only what.</strong> Claude can explain SimStack concepts, not just write code.</li>
+  <li><strong>Give it the right files.</strong> For a multi-file sketch, tick <strong>Include All Open Tabs</strong>.</li>
+  <li><strong>Use the trigger words.</strong> Say <em>error</em> or <em>upload</em> to include the console; say <em>commit</em> or <em>diff</em> to include the Git view.</li>
+  <li><strong>Ask for the part you need.</strong> An answer is limited to about 16,000 tokens. For a large sketch, ask for the changed function or section rather than the whole file.</li>
+  <li><strong>Check before you paste.</strong> Read every suggestion before you compile and upload.</li>
+</ul>
+
+<h2 id="10-troubleshooting">10. Troubleshooting</h2>
+
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td>No Claude button on the toolbar and no <strong>Launch Claude AI</strong> menu item</td><td>The assistant is off.</td><td>Close the Loader, set <code>enableClaudeAI=true</code> in <code>Loader.ini</code>, and start the Loader again.</td></tr>
+<tr><td><em>Invalid API key. Must start with 'sk-ant-'.</em> when you paste a key</td><td>The text is not an Anthropic API key.</td><td>Copy the key again from the console. A claude.ai subscription has no API key.</td></tr>
+<tr><td><em>Error: Invalid API key (401). Reset in Settings.</em></td><td>The saved key is wrong, deleted or disabled.</td><td>Click <strong>Settings &gt; Reset API Key</strong>, then send a message and enter a valid key.</td></tr>
+<tr><td><em>Error: Bad request (400)</em> with a message about your credit balance</td><td>The account has no credit left.</td><td>Add credit on the <a href="https://console.anthropic.com/settings/billing">billing page</a>.</td></tr>
+<tr><td><em>Error: Rate limited (429)</em></td><td>Too many requests in a short time for your account tier.</td><td>Wait a minute and send again.</td></tr>
+<tr><td><em>Error: API overloaded (529)</em></td><td>Anthropic's servers are busy.</td><td>Wait a few minutes and send again.</td></tr>
+<tr><td>An answer stops part way through a long piece of code, with a note that it was cut off</td><td>The answer reached its size limit (about 16,000 tokens).</td><td>Ask for only the part you need, or ask Claude to continue.</td></tr>
+<tr><td>The panel says <em>Claude declined this request</em></td><td>Anthropic's safety checks refused the question (this is rare for SimStack work).</td><td>Rephrase the question, or choose another model.</td></tr>
+<tr><td>Claude does not seem to know your code</td><td>The wrong tab is active, or the code is in another file.</td><td>Make the right tab active, or tick <strong>Include All Open Tabs</strong>.</td></tr>
+<tr><td>Claude gives general Arduino answers, not SimStack ones</td><td>The <code>simstack_context</code> folder is missing or incomplete.</td><td>Check that <code>simstack_context\overview.md</code> exists in the Loader working folder. Reinstall the folder, or regenerate the API files (section 6, <em>Regenerate the API reference</em>).</td></tr>
+<tr><td>Claude ignores a note you added</td><td>The note is not loaded, or no trigger matched.</td><td>Click <strong>Reload Context</strong>. Check the frontmatter block (section 6, <em>Add your own notes</em>) and that a trigger class is in your code or a trigger keyword is in your message.</td></tr>
+<tr><td>Claude keeps reporting the same false problem</td><td>The library lacks a rule.</td><td>Add a rule to <code>reviewing_code.md</code> (section 6, <em>Correct a repeated mistake</em>).</td></tr>
+<tr><td>The API key is gone after a reinstall</td><td><code>claude.key</code> was not copied to the new folder.</td><td>Copy <code>claude.key</code> from the old installation, or enter the key again.</td></tr>
+<tr><td>The chat colours look wrong</td><td>The Loader theme changed.</td><td>Select the theme you want with the Loader's theme controls.</td></tr>
+</table>
+
+<h2 id="11-glossary">11. Glossary</h2>
+
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>API</td><td>Application Programming Interface - here, the Anthropic web service that the Loader sends questions to.</td></tr>
+<tr><td>API key</td><td>A secret string (starting <code>sk-ant-</code>) that identifies your Anthropic account to the API.</td></tr>
+<tr><td>Claude</td><td>Anthropic's family of AI models. Sonnet and Haiku are two sizes of model.</td></tr>
+<tr><td>Context library</td><td>The <code>simstack_context</code> folder of reference notes that the Loader adds to questions.</td></tr>
+<tr><td>Context window</td><td>The maximum amount of text a model can consider in one request. The Loader caps what it sends at 200K tokens.</td></tr>
+<tr><td>Frontmatter</td><td>The settings block between <code>---</code> lines at the top of a context note.</td></tr>
+<tr><td>Token</td><td>A unit of text for pricing and size limits; about 4 characters of English or code.</td></tr>
+<tr><td>Trigger</td><td>A class name, keyword or feature name in a note's frontmatter that makes the Loader send that note.</td></tr>
+</table>
+
+
+
+</body>
+</html>

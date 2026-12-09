@@ -1,0 +1,8 @@
+# Sample data dictionary - Sim Variable,SimStack Name,QCode,Type,Units,Resolution,Object,Notes,Evaluation
+FireHandleEng1,FireHandleEng1,Qh400,INT,state,1,Switch,Engine 1 fire handle,
+FireHandleEng2,FireHandleEng2,Qh401,INT,state,1,Switch,Engine 2 fire handle,
+FireTestSw,FireTestSw,Qh402,INT,state,1,Switch,Fire test switch,
+LtFireEng1,LtFireEng1,Qs410,INT,state,1,Light,Engine 1 fire warning light,
+LtFireEng2,LtFireEng2,Qs411,INT,state,1,Light,Engine 2 fire warning light,
+LtFireApu,LtFireApu,Qs412,INT,state,1,Light,APU fire warning light,
+BellCutout,BellCutout,Qh403,INT,state,1,Switch,Fire bell cutout,

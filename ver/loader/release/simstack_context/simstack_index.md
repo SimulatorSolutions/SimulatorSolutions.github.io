@@ -1,0 +1,83 @@
+# SimStack Class Index
+
+Auto-generated. One line per class: short purpose from the class's /// doc comment.
+Full API (methods, variables) lives in `simstack_api.md` and is loaded on demand
+when the active sketch references the class.
+
+**Do not hand-edit this file.** Regenerate via the TokenMaker Generator app.
+
+- **ARINC740Printer** *(from `ARINC740Printer.h`)* — ARINC 740 cockpit printer protocol handler for SimStack ARINC board
+- **ARINCBus** *(from `ARINCBus.h`)* — Interface to the Holt 3585 ARINC 429 chip on the SimStack ARINC addon board
+- **ARINCClock** *(from `ARINCClock.h`)* — ARINC 429 clock and time data word handler for OEM cockpit clocks
+- **ARINCECP** *(from `ARINCECP.h`)* — ARINC 429 Engine Control Panel (ECP/EFIS) protocol handler for 747-400
+- **ARINCMCP** *(from `ARINCMCP.h`)* — ARINC 429 Mode Control Panel (MCP/Autopilot) protocol handler for 744/757/767
+- **ARINCMCP73X** *(from `ARINCMCP73X.h`)* — ARINC 429 MCP interface for 737 XPlane integration
+- **ARINCRCP** *(from `ARINCRCP.h`)* — ARINC Radio Control Panel protocol handler for PSX 747-400
+- **ARINCWXR** *(from `ARINCWXR.h`)* — ARINC 429 weather radar panel interface for PSX
+- **ARINCWord** *(from `ARINCWord.h`)* — ARINC 429 word container and codec
+- **ARINCXpdr** *(from `ARINCXpdr.h`)* — ARINC Transponder protocol handler for PSX 747-400
+- **AS5048A** *(from `AS5048A.h`)* — Driver for the AMS AS5048A (SPI) and AS5048B (I2C) 14-bit Hall-effect angle sensors
+- **AS5048B** *(from `AS5048B.h`)* — I2C driver for the AMS AS5048B 14-bit magnetic rotary encoder
+- **ByteBuffer** *(from `ByteBuffer.h`)*
+- **CBMatrix** *(from `CBMatrix.h`)* — Matrix-scanned circuit breaker input using 2 MCP23S17 chips
+- **CanbusClass** *(from `Canbus.h`)*
+- **FirmataClass** *(from `Firmata.h`)*
+- **FirmataClass** *(from `Firmata.h`)*
+- **HIDSubDescriptor** *(from `HID.h`)*
+- **HID_** *(from `HID.h`)*
+- **LedControl** *(from `LedControl.h`)* — Driver for up to 8 daisy-chained MAX7219/MAX7221 LED display controllers
+- **MAX1416** *(from `MAX1416.h`)* — Driver for the Maxim MAX1416 dual-channel 16-bit Sigma-Delta ADC
+- **MCDUSubsystem** *(from `MCDUSubsystem.h`)* — MCDU display subsystem manager for ARINC 739 page and line state
+- **MCP23S17** *(from `MCP23S17.h`)*
+- **MCP3008** *(from `MCP3008.h`)* — Driver for the Microchip MCP3008 8-channel 10-bit SPI ADC
+- **MCP3208** *(from `MCP3208.h`)* — Driver for the Microchip MCP3208 8-channel 12-bit SPI ADC
+- **MCP4922** *(from `MCP4922.h`)* — Driver for the Microchip MCP4922 dual 12-bit voltage-output DAC
+- **MT8870** *(from `MT8870.h`)*
+- **MicroTemp** *(from `MicroTemp.h`)* — Microcontroller internal temperature sensor reader
+- **NewPing** *(from `NewPing.h`)*
+- **ODriveCAN** *(from `ODriveCAN.h`)* — Clear all errors on the ODrive
+- **ODriveCAN** *(from `ODriveCAN.h`)* — Clear all errors on the ODrive
+- **ODriveUART** *(from `ODriveUART.h`)* — Constructs an ODriveUART instance that will communicate over the specified serial port
+- **ODriveUART** *(from `ODriveUART.h`)* — Constructs an ODriveUART instance that will communicate over the specified serial port
+- **OneWire** *(from `OneWire.h`)*
+- **PCintPort** *(from `PinChangeInt.h`)*
+- **PS737Xpdr** *(from `PS737Xpdr.h`)* — ProSim 737 transponder interface bridging ARINC 429 hardware to ProSim variables
+- **PSXACP** *(from `PSXACP.h`)* — Driver for up to 3 x 744 Audio Control Panels connected to PSX
+- **PSXAnalog** *(from `PSXAnalog.h`)* — Analog input object for one hardware input channel connected to PSX
+- **PSXAnalogACP** *(from `PSXAnalogACP.h`)* — Volume-knob array for one B/E 744 Audio Control Panel
+- **PSXArray** *(from `PSXArray.h`)* — Small fixed-capacity (4-element) array for PSX Q-variable transmission
+- **PSXArrayBig** *(from `PSXArrayBig.h`)* — Large fixed-capacity (16-element) array for PSX Q-variable transmission
+- **PSXCB** *(from `PSXCB.h`)* — One row of circuit breakers, encoded as a PSX Q-protocol string
+- **PSXDrive** *(from `PSXDrive.h`)* — Drives servo, stepper, PWM, and resolver gauge outputs from PSX Q-code data
+- **PSXKeypad** *(from `PSXKeypad.h`)* — CDU keypad matrix scanner (9×8) for the SimStack MCP panel
+- **PSXLedControl** *(from `PSXLedControl.h`)* — Drives daisy-chained MAX7219/MAX7221 7-segment display controllers
+- **PSXLedWindow** *(from `PSXLedWindow.h`)* — Represents one logical 7-segment display window on a MAX7219-driven MCP panel
+- **PSXLexicon** *(from `PSXLexicon.h`)* — Maps common names to PSX Q-code network variable pointers
+- **PSXMCP23S17** *(from `PSXMCP23S17.h`)* — MCP23S17 SPI I/O expander driver for SimStack input boards
+- **PSXOutput** *(from `PSXOutput.h`)* — Drives one TLC5940 output channel as a simulator light, indicator, or binary output
+- **PSXPower** *(from `PSXPower.h`)* — Represents one MD&T or Lamp power circuit array received from PSX
+- **PSXSwitch** *(from `PSXSwitch.h`)* — Switch, button, rotary switch, rotary encoder, and binary input for SimStack
+- **ProSimA320Keypad** *(from `ProSimA320Keypad.h`)* — OEM A320 CDU keypad driver: 9×8 matrix scan + ProSim Q-protocol output
+- **ProSimKeypad** *(from `ProSimKeypad.h`)* — OEM CDU keypad driver for ProSim 737 host — 9×8 MCP23S17 matrix scan
+- **Rotary** *(from `rotary.h`)*
+- **SPIClass** *(from `SPI.h`)*
+- **SPIClass** *(from `SPI.h`)*
+- **SSTimer** *(from `PSXCommon.h`)* — Lightweight non-blocking millisecond countdown timer
+- **SimARINCBus** *(from `SimARINCBus.h`)* — ARINC 429 bus interface for the SimStack Teensy 4.0 daughter-board adapter
+- **SimBridge** *(from `SimBridge.h`)* — Four-channel TLC5940 H-bridge driver (up to 3 A per motor)
+- **SimDhcp** *(from `SimDhcp.h`)* — One-shot blocking DHCP client (transient socket)
+- **SimExpAdc** *(from `SimExpAdc.h`)* — MCP3008/MCP3208 reader that asserts its chip-select through an MCP23S17 output bit
+- **SimMdns** *(from `SimMdns.h`)* — mDNS responder advertising one configurable `<host>.local` A-record
+- **SimMotor** *(from `SimMotor.h`)* — Low-current motor control via TLC5940 PWM channels for SimStack
+- **SimOLED** *(from `SimOLED.h`)* — SSD1306 128×32 I2C OLED display driver for SimStack
+- **SimStepper** *(from `SimStepper.h`)* — One TB6600-class stepper axis: native STEP pin, DIR and ENA on an MCP23S17 output port
+- **SimSynchro** *(from `SimSynchro.h`)* — SPI driver for the SimStack Synchro Resolver addon board
+- **SimUdp** *(from `SimUdp.h`)* — One W5500 socket in UDP mode: unicast/multicast send and receive
+- **SimWebServer** *(from `SimWebServer.h`)* — HTTP/1.1 server that serves one page and upgrades WebSocket clients
+- **SimWebSocket** *(from `SimWebSocket.h`)* — One RFC 6455 WebSocket client: handshake helper, frame decode/encode and inbound byte queue
+- **SoftwareSerial** *(from `SoftwareSerial.h`)*
+- **SpacebrewYun** *(from `SpacebrewYun.h`)*
+- **Speed_Trig** *(from `SpeedTrig.h`)*
+- **Tlc5940** *(from `Tlc5940.h`)* — standard Arduino Servo library on separate pins
+- **TwoWire** *(from `Wire.h`)*
+- **sx1509Class** *(from `sx1509_library.h`)*
