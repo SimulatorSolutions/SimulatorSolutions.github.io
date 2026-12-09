@@ -62,7 +62,7 @@ over TCP/IP. It bridges the simulator's state to external hardware and utilities
 CPFlight MCP panels, Engravity CDUs, GPS, printers and data recording.</p>
 
 <p>This is the <strong>internal</strong> changelog. It covers <strong>the last 18 months (June 2025 – December 2026)</strong>,
-up to and including <strong>v3.1.41</strong>. It includes the SATCOM work, which is hidden by default. It is
+up to and including <strong>v3.1.41</strong>. It is
 grouped <strong>by feature area</strong>, not by date, and each bullet says when the change landed, so it
 doubles as a &quot;what to test&quot; guide. Sections are ordered biggest first. Almost all of the work is
 the <strong>v3.0 / v3.1 cycle (May – November 2026)</strong>.</p>
@@ -132,21 +132,6 @@ package is refused.</p>
   <li><strong>Native look for update windows</strong> <em>(Oct 2026, v3.1.34, H360)</em>.</li>
 </ul>
 
-<h2 id="satcom-747-sdu-in-development-hidden-by-default">SATCOM — 747 SDU <em>(in development, hidden by default)</em></h2>
-
-<p>A simulated 744 satellite phone system on the CDU, with Asterisk ARI call control. It is hidden
-unless <code>enableSATCOM=true</code> and runs in simulated mode until Asterisk is configured. Test it only
-with SATCOM enabled.</p>
-
-<ul>
-  <li><strong>SAT CDU pages, ARI call control, phone directory</strong> <em>(Aug 2026, v3.1)</em> — the page set, an ARI adapter (simulated by default) and a JSON directory with an editor.</li>
-  <li><strong>Incoming calls</strong> <em>(Aug 2026, v3.1)</em> — the EICAS <code>SATCOM CALL</code> memo, a user-chosen SAT CALL lamp variable for each channel, and an optional scratchpad / MSG alert. Answer from the CDU or by selecting SAT on the ACP.</li>
-  <li><strong>Realism options</strong> <em>(Aug 2026, v3.1)</em> — the CDU blanks on page change. &quot;SATCOM requires IRS aligned&quot; shows the channels <code>NOT AVAILABLE</code> until the IRS are aligned. Channels are unavailable while logged off.</li>
-  <li><strong>SATCOM tab in the NetBeans form</strong> <em>(Aug 2026, v3.1)</em>.</li>
-  <li><strong>Honeywell SDU page style</strong> <em>(Aug 2026, v3.1.20)</em> — the real MCS-4000/7000 (SD-700) layout, which is the default; the composite style is kept. The directory models the Honeywell ORT list (categories, priorities, protected entries).</li>
-  <li><strong>Hidden by default</strong> <em>(Sep 2026, v3.1.22; Oct 2026, v3.1.35)</em> — the SATCOM sub-tab and then the Monitor-tab SATCOM row are hidden unless <code>enableSATCOM=true</code>.</li>
-  <li><strong>Memo in round brackets</strong> <em>(Nov 2026, v3.1.39)</em> — the incoming-call memo is now <code>(SATCOM CALL)</code>, in the same bracketed add-on style as the datalink messages (memo level, no caret).</li>
-</ul>
 
 <h2 id="stability-performance">Stability &amp; Performance</h2>
 
