@@ -1,0 +1,4 @@
+# SimStack update manifest - signed 2026-12-10 08:24:10
+# app: adaptpsx
+# version: 3.1.41
+079b026719a9179ed4130992a9f2aaa92f3ed6fbecc62f81012ee7192a0be426 AdaptPSX.jar
