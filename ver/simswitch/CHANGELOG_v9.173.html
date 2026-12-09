@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimStack Switch — Changelog by Feature Area</title>
+<style>
+  body { font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+  h1 { color: #1a5276; border-bottom: 2px solid #1a5276; padding-bottom: 8px; }
+  h2 { color: #2c3e50; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { color: #34495e; }
+  h4 { color: #4a6278; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.95em; }
+  img { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  pre { background: #f4f4f4; padding: 14px; border-radius: 5px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.9em; border: 1px solid #ddd; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  .note { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin: 12px 0; }
+  .callout-tip { background: #eafaf1; border-left: 4px solid #27ae60; padding: 10px 14px; margin: 12px 0; }
+  .callout-warning { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin: 12px 0; }
+  .callout-caution { background: #fdedec; border-left: 4px solid #e74c3c; padding: 10px 14px; margin: 12px 0; }
+  .callout-step { background: #eaf2f8; border-left: 4px solid #2980b9; padding: 10px 14px; margin: 12px 0; }
+  .callout-info { background: #eaf2f8; border-left: 4px solid #2980b9; padding: 10px 14px; margin: 12px 0; }
+  /* Block content nested inside a callout: keep it tight to the box. A heading in here is a
+     label, not a page section, so it drops the section border and the big top margin. */
+  .callout > :first-child { margin-top: 0; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout h1, .callout h2, .callout h3, .callout h4, .callout h5, .callout h6 {
+    margin: 10px 0 6px; border-bottom: none; padding-bottom: 0; font-size: 1.05em; }
+  .callout table, .callout pre { margin: 8px 0; }
+  .callout blockquote, .callout .callout { margin: 8px 0; }
+  .filepath { color: #7d3c98; }
+  a { color: #2980b9; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 24px 0; }
+  s { color: #999; }
+</style>
+</head>
+<body>
+
+<h1 id="simstack-switch-changelog-by-feature-area">SimStack Switch — Changelog by Feature Area</h1>
+
+<h2 id="contents">Contents</h2>
+<ul>
+  <li><a href="#simstack-switch-changelog-by-feature-area">SimStack Switch — Changelog by Feature Area</a><ul>
+  <li><a href="#aircraft-tech-log">Aircraft Tech Log</a></li>
+  <li><a href="#simstack-view-svp-server">SimStack View (SVP Server)</a></li>
+  <li><a href="#simulator-link-reliability-psx-api-prosim-jeehell-dsix">Simulator Link Reliability (PSX, API, ProSim, JeeHell, DSix)</a></li>
+  <li><a href="#x-plane-interfaces">X-Plane Interfaces</a></li>
+  <li><a href="#dcs-world">DCS World</a></li>
+  <li><a href="#other-simulators-simconnect-fsuipc-jeehell-flightgear-sim-avionics-activesky">Other Simulators (SimConnect, FSUIPC, JeeHell, FlightGear, Sim-Avionics, ActiveSky)</a></li>
+  <li><a href="#response-curves-and-vjoy-curve-vjoy">Response Curves and vJoy (CURVE / VJOY)</a></li>
+  <li><a href="#javascript-scripting-script-evaluation-type">JavaScript Scripting (SCRIPT evaluation type)</a></li>
+  <li><a href="#snmp-monitoring-and-control">SNMP Monitoring and Control</a></li>
+  <li><a href="#web-server-https-wss-tls">Web Server, HTTPS / WSS / TLS</a></li>
+  <li><a href="#websocket-server-and-simcontrol">WebSocket Server and SimControl</a></li>
+  <li><a href="#boards-clients-and-network">Boards, Clients and Network</a></li>
+  <li><a href="#arinc-protocol-support">ARINC Protocol Support</a></li>
+  <li><a href="#central-logging-aggregator">Central Logging (Aggregator)</a></li>
+  <li><a href="#licensing">Licensing</a></li>
+  <li><a href="#auto-update">Auto-Update</a></li>
+  <li><a href="#settings-and-main-window">Settings and Main Window</a></li>
+  <li><a href="#compliance-monitoring">Compliance Monitoring</a></li>
+  <li><a href="#external-equations">External Equations</a></li>
+  <li><a href="#performance-and-stability">Performance and Stability</a></li>
+  <li><a href="#documentation-and-tooling">Documentation and Tooling</a></li>
+</ul>
+</li>
+</ul>
+
+
+<p><strong>v9.11 → v9.173 · July 2025 – November 2026 · Grouped by functional area</strong></p>
+
+<p>This changelog covers the last 18 months (8 June 2025 – 8 December 2026): v9.11 (July 2025) to v9.173 (16 November
+2026). Each section starts with a summary and, where useful, what to test. Within a section the oldest change is
+first, so you can see how the feature grew. It replaces the per-release changelogs <code>CHANGELOG_v9.135_by-area.md</code> to
+<code>CHANGELOG_v9.171_by-area.md</code> for this period. For the same changes by date, see <code>CHANGELOG_v9.173.md</code>.</p>
+
+<div class="callout callout-warning">
+<p><strong>Before you upgrade a site from an older release, check these changes in behaviour:</strong></p>
+
+<ul>
+  <li><strong>Licences</strong> — Each simulator interface is now checked against the licence (v9.146), and SNMP needs the <strong>Environment</strong> module (v9.135). A licence key without the right bit loses that interface, or SNMP, after the upgrade. See <em>Licensing</em>.</li>
+  <li><strong><code>VJOY</code> rows only drive vJoy</strong> (v9.153) — see <em>Response Curves and vJoy</em>.</li>
+  <li><strong>API mode</strong> — boards are subscribed to <code>Qf&lt;last IP octet&gt;</code> (v9.138), not the old <code>Qt&lt;n&gt;</code>.</li>
+  <li><strong>Central logging</strong> asks for consent, and for a Name when there is no licence file (v9.139, v9.141).</li>
+  <li><strong>Tech log forwarding needs Aggregator 1.45</strong> at the central server (v9.171).</li>
+</ul>
+
+</div>
+
+<hr>
+
+<h2 id="aircraft-tech-log">Aircraft Tech Log</h2>
+
+<p>A new service in October–November 2026: the tech log of <strong>real</strong> simulator faults (a broken cockpit switch, a dead
+display, a crashed app, a failed PC or network link). It never records or sets a simulated failure. The Switch keeps the
+log, so it is kept when SimEvent is not running, and serves it to three screens: SimControl's Tech Log panel, the
+SimTechLog page and SimEvent. No licence is needed.</p>
+
+<p>Test this: set <code>enableTechLog=true</code> in <code>Switch.ini</code> (Switch closed) and start the Switch. Raise, defer, note and close
+entries from each screen, and check that every other screen updates at once. Restart and check nothing is lost. Delete
+<code>techlog.db</code> and check it comes back from <code>techlog.db.bak</code>. With central logging on and Aggregator 1.45, check each entry
+shows on the Aggregator's <strong>Tech Log</strong> page within about a minute; stop the Aggregator, make changes, start it again and
+check SimTechLog's &quot;Central log: N to send&quot; goes down to zero. Set <code>techLogForward=false</code> and check nothing is sent.</p>
+
+<ul>
+  <li><strong>Tech log service</strong> <em>(October 2026, v9.157)</em> — <code>techlog.db</code> beside <code>Switch.ini</code> (key <code>techLogDb</code>), copied to a <code>.bak</code> each time it opens and restored from it when missing or empty. Every change records who made it and is kept in the entry's history. Aircraft have a registration, name, notes, an Active flag, and one can be the default (#820, #822).</li>
+  <li><strong>Sectors and MEL expiry</strong> <em>(October 2026, v9.158)</em> — each aircraft's open sector; a deferral under MEL category B, C or D with no expiry gets one 3, 10 or 120 calendar days after the day the fault was found (#822).</li>
+  <li><strong>Correct and delete</strong> <em>(October 2026, v9.159)</em> — corrections are logged with the reason and the old and new values; delete hides an entry but keeps it, and its item number is never reused. SimEvent offers this to its administrators, SimTechLog to anyone with a name and a reason, the SimControl panel never (#822).</li>
+  <li><strong>CMC entries</strong> <em>(October 2026, v9.160)</em> — an entry can name a CMC-PSX maintenance message. The Switch adds it to CMC-PSX's fault history (<code>cmcHistoryPath</code>) only while CMC-PSX is closed, with dated backups of the old file (the newest 10). The message list <code>cmc_messages.json</code> is made with <code>tools/cmc_messages.py</code> (#825).</li>
+  <li><strong>Ship and Other logs</strong> <em>(October 2026, v9.161)</em> — the Ship log holds the aircraft's faults; the Other log holds <strong>scenery</strong> (with the airport) and <strong>general</strong> issues that are not the aircraft (#826).</li>
+  <li><strong>Crew notice</strong> <em>(October 2026, v9.162)</em> — any editor can set or clear it on an open or deferred entry (#826).</li>
+  <li><strong>The entry's sector</strong> <em>(October 2026, v9.163)</em> — flight number and from and to airports on each entry, filled in by the screens or taken from the aircraft's open sector (#826).</li>
+  <li><strong>Period report and SimTechLog</strong> <em>(October 2026, v9.166)</em> — every entry raised, deferred or closed between two dates, with its history, plus the sectors flown; it powers the Reports of SimTechLog and SimEvent. <strong>SimTechLog</strong> (<code>SimTechLog.shtml</code>) gives the full tech log without a login, for sites without SimEvent (#833, #834).</li>
+  <li><strong>Forwarding to the central Aggregator</strong> <em>(November 2026, v9.171)</em> — while central logging is on, each entry (the fault and all its actions) is also sent to the Aggregator for its Tech Log pages and <code>techlog</code> dashboard events. It is the lowest-priority job in the Switch: at most 10 entries a minute, 5 s apart, paused while the web or simulator queues are full or the CPU is busy. Unsent entries are kept in <code>techlog.db</code> across restarts and outages, retries wait 1, 2, 5, 10, then 30 minutes, and a daily check resends only what the Aggregator is missing. New <code>tlog:</code> commands <code>syncstatus</code> and <code>resync</code>; SimTechLog 1.0.3 shows the status and a <strong>Resend all</strong> button. New setting <code>techLogForward</code> (default <code>true</code>).</li>
+</ul>
+
+<hr>
+
+<h2 id="simstack-view-svp-server">SimStack View (SVP Server)</h2>
+
+<p>A licensed module, added in September 2026, that drives SimStack View visual PCs (MSFS 2024 as the out-the-window view)
+from any supported simulator. It needs flight testing on each simulator type: position, attitude, height over the
+runway and lights. DCS and MSFS 2020 are not yet tested.</p>
+
+<ul>
+  <li><strong>SVP Server</strong> <em>(September 2026, v9.127)</em> — sends the aircraft position and visual state to SimStack View PCs over UDP (default port 49310). Position comes straight from the simulator at its full rate: from the PSX boost server or X-Plane RPOS (no plugin needed). Lights, gear, flaps, doors, engines and time come from the normal simulator data through <code>svp…</code> scripts, without changing what boards and web clients receive. Set up on the <strong>SVP Server</strong> tab, shown only when the licence includes SVP.</li>
+  <li><strong>PSX ground elevation from MSFS</strong> <em>(September 2026)</em> — optionally sends the MSFS ground height back into PSX, so PSX and MSFS agree on where the ground is.</li>
+  <li><strong>X-Plane date fix</strong> <em>(September 2026)</em> — the date and time of day are now correct in SimStack View.</li>
+  <li><strong>Prepar3D / FSX position source</strong> <em>(September 2026, v9.129)</em> — position through the source's own SimConnect connection, so it keeps running while the main link reconnects and also works when the main link is FSUIPC. <strong>Auto</strong> selects it for SimConnect, PMDG and FSUIPC. <code>svp_p3d.js</code> supplies lights, gear and time.</li>
+  <li><strong>Height matched to MSFS terrain</strong> <em>(October 2026, v9.130–v9.131)</em> — below 1000 ft above ground the aircraft's height above the ground is matched to MSFS terrain, fading out by 2500 ft, so it no longer flies too high or too low over the MSFS runway. Shown on the SVP Server tab; on by default (<code>svpAglMatch</code>).</li>
+  <li><strong>PSX corrections and per-lamp lights</strong> <em>(October 2026)</em> — the aircraft no longer banks the wrong way or flies 4.6 m low. Each PSX landing light and runway turnoff light drives its own lamp on the MSFS model.</li>
+  <li><strong>DCS World position source</strong> <em>(October 2026, v9.150)</em> — position from DCS through the <code>SimStackSvp.lua</code> export script; <strong>Auto</strong> selects it for DCS. The Switch learns the on-ground height itself. Bank direction not yet verified.</li>
+  <li><strong>MSFS 2020 through SimConnect</strong> <em>(October 2026, v9.151)</em> — the SimConnect source covers MSFS 2020 too (not yet tested); the User Guide shows the <code>SimConnect.xml</code> entry MSFS needs.</li>
+  <li><strong>Host and port fields per source</strong> <em>(October 2026, v9.152)</em> — each source shows the fields that apply to it: SimConnect uses the main link's port only when the main link is SimConnect; DCS has <strong>Accept from</strong> and a listen port; with no source the fields show N/A. Typed values are kept when you change source.</li>
+</ul>
+
+<hr>
+
+<h2 id="simulator-link-reliability-psx-api-prosim-jeehell-dsix">Simulator Link Reliability (PSX, API, ProSim, JeeHell, DSix)</h2>
+
+<p>The TCP links to the upstream simulator were rebuilt in November 2026 after a PSX link freeze at a site. Sending is now
+separate from reading, so a slow simulator can never lock up the link.</p>
+
+<p>Test this: connect PSX with SimControl, VATSIM Voice and boards. Change radios quickly in PSX and in SimControl for a
+few minutes, and check that every client keeps up in both directions. Click <strong>Stop</strong> and then <strong>Start</strong>, and check the
+window stays responsive and the link comes back. Close PSX while the Switch is connected, and check the Switch
+reconnects when PSX is back (with <strong>Reconnect on Error</strong> on).</p>
+
+<ul>
+  <li><strong>UDP reconnect on no data</strong> <em>(March 2026)</em> — UDP links reconnect after the no-data timeout instead of stalling.</li>
+  <li><strong>No more silent freeze</strong> <em>(November 2026, v9.169)</em> — a short pause in the simulator's reading used to lock the link until the Switch was restarted, and it also stopped PSX serving its other clients (VATSIM Voice). The Switch now never blocks while sending, keeps reading at all times, and closes and reconnects a link that has stalled for 10 seconds, logging <code>Upstream link stalled</code> (#841).</li>
+  <li><strong>Clean end of link</strong> <em>(November 2026, v9.169)</em> — a host that closes the link ends it at once (ProSim, JeeHell and DSix could keep a processor core busy), a lost connection always closes cleanly, and <strong>Stop</strong> cannot freeze the window (#841).</li>
+</ul>
+
+<hr>
+
+<h2 id="x-plane-interfaces">X-Plane Interfaces</h2>
+
+<p>Two X-Plane interfaces share one dictionary format: <strong>X-Plane Plugin</strong> (through the SimData plugin, a modified
+XPlaneConnect) and <strong>X-Plane Direct</strong> (X-Plane's own UDP, no plugin). Both gained text and array dataref support in
+July 2026. Test large dictionaries on the Plugin interface and any held controls.</p>
+
+<ul>
+  <li><strong>Plugin reconnect fix</strong> <em>(July 2026)</em> — a short read timeout no longer makes the plugin link drop and reconnect.</li>
+  <li><strong>UI clean-up</strong> <em>(July 2026)</em> — a leftover control no longer shows when you change X-Plane interface.</li>
+  <li><strong>Text (byte-array) datarefs</strong> <em>(July 2026)</em> — CDU/FMS screen lines, tail number, ICAO type and similar datarefs can be read on <strong>both</strong> interfaces. Type <code>STRING</code> or <code>byte[N]</code> gives text (special CDU characters such as °, Δ and arrows survive); <code>int[N]</code> gives a comma-separated list of numbers for per-character style and colour lines.</li>
+  <li><strong>Array-element datarefs</strong> <em>(July 2026)</em> — one element of an array dataref (<code>…/instrument_brightness_ratio[0]</code>, <code>[1]</code>, …) can have its own Q-code, for reading and writing. Before, an array dataref only gave element 0.</li>
+  <li><strong>Renamed to X-Plane Plugin</strong> <em>(July 2026)</em> — was &quot;X-Plane SimData&quot;; the interface value is unchanged. The <code>xpUdp…</code> timeout keys are now <code>xpPlugin…</code>; old files are still read and are updated on the next save.</li>
+  <li><strong>More than 255 datarefs on the Plugin</strong> <em>(October 2026, v9.148)</em> — large subscriptions are polled in batches of 255. Before, more than 255 stopped all reads and writes.</li>
+  <li><strong>Direct ignores placeholder codes</strong> <em>(October 2026, #780)</em> — dictionary rows whose X-Plane name has no <code>/</code> stay inside the Switch. Before, X-Plane answered 0 and overwrote the value every client sent.</li>
+  <li><strong>Which interface can hold a command</strong> <em>(November 2026, v9.173)</em> — bench tests on X-Plane 12: only <strong>X-Plane Plugin</strong> with SimData v1.0.1 or later can hold a command (<code>=2</code> begin, <code>=0</code> end). On <strong>X-Plane Direct</strong>, X-Plane can only run a command once, so a held control does nothing. The Dictionary Field Guide's new section 8.4 shows the work-arounds for Direct: the aircraft's own up/down commands, timeout datarefs, or the plugin. Documentation only.</li>
+</ul>
+
+<hr>
+
+<h2 id="dcs-world">DCS World</h2>
+
+<p>DCS World became a supported simulator in September 2026, through DCS-BIOS. It has its own licence bit since October</p>
+
+<ol>
+  <li>Test that board switch changes reach DCS.</li>
+</ol>
+
+<ul>
+  <li><strong>DCS World simulator type</strong> <em>(September 2026, v9.125)</em> — cockpit values from DCS arrive as Q-codes and controls are sent back to DCS, all defined in the data dictionary like X-Plane Direct. Aircraft dictionaries are generated by the separate DCS Dictionary Tool.</li>
+  <li><strong>DCS sim control</strong> <em>(September 2026)</em> — with the DCSSimLUA hook installed in DCS, the Switch can pause the simulator and stop, reload or load missions, and can read the pause state, mission name and simulation time. A long pause no longer looks like a lost connection.</li>
+  <li><strong>DCS commands reach DCS-BIOS</strong> <em>(October 2026, #740)</em> — commands now go to the DCS command port (default 7778) instead of the shared Port field, so board switch changes reach DCS. With DCS selected the Port field shows that port read-only. A failed send no longer stops later sends.</li>
+  <li><strong>SimStack View from DCS</strong> <em>(October 2026, v9.150)</em> — see <em>SimStack View</em>.</li>
+</ul>
+
+<hr>
+
+<h2 id="other-simulators-simconnect-fsuipc-jeehell-flightgear-sim-avionics-activesky">Other Simulators (SimConnect, FSUIPC, JeeHell, FlightGear, Sim-Avionics, ActiveSky)</h2>
+
+<p>The SimConnect integration was overhauled in early 2026; this is a high-risk area for regressions and should be
+tested with live Prepar3D/MSFS sessions. Other simulator types gained smaller fixes.</p>
+
+<ul>
+  <li><strong>27 SimConnect bugs fixed</strong> <em>(February 2026)</em> — all SimConnect data types are now handled (whole numbers, decimals and text of every length); the link is safe across threads; a loop that wasted CPU is gone; the dispatcher stops cleanly on disconnect; stale state is cleared on reconnect; values keep their full precision.</li>
+  <li><strong>SimConnect first-client data dump</strong> <em>(February 2026)</em> — the first client after a session start now gets the full initial data.</li>
+  <li><strong>Qe relay switch for SimConnect</strong> <em>(February 2026)</em> — choose whether environment (<code>Qe</code>) values go to all clients or only to clients that ask for them with <code>notify</code>.</li>
+  <li><strong>Polling rate groups for FSUIPC and SimConnect</strong> <em>(February 2026)</em> — each variable's polling rate (20 Hz to 1 Hz) is set in the dictionary's Resolution column.</li>
+  <li><strong>JeeHell through FSUIPC</strong> <em>(February 2026)</em> — JeeHell can optionally use FSUIPC, and send position (latitude, longitude, altitude, heading) as <code>Qs3000</code>/<code>Qs10121</code>.</li>
+  <li><strong>FlightGear</strong> <em>(February 2026)</em> — first support. <em>(October 2026, v9.147)</em> the protocol file has the correct structure, the logged <code>fgfs</code> line points at this Switch PC, and inputs no board has written keep FlightGear's own value instead of 0 (#747, #748, #751).</li>
+  <li><strong>Sim-Avionics through FSUIPC</strong> <em>(February 2026)</em> — Sim-Avionics now uses the FSUIPC interface. <em>(October 2026, v9.145)</em> a saved Sim-Avionics interface no longer comes back as JeeHell FMGS after a restart.</li>
+  <li><strong>Simulator optimiser set automatically</strong> <em>(April 2026)</em> — API mode turns the data optimiser off (all data is sent); PSX turns it on.</li>
+  <li><strong>PSX de-notify</strong> <em>(April 2026)</em> — the <code>denotify</code> command stops chosen variables from being sent to a client.</li>
+  <li><strong>ActiveSky weather</strong> <em>(October 2026)</em> — weather from SimControl now reaches ActiveSky (it was never sent), and the SimControl button shows the right state on connect. A failed call no longer turns ActiveSky off for the session; <code>enableAS=true</code> sets Custom mode at start-up; weather is sent as soon as the PSX zone in focus has data; with no nav database the weather area is set by latitude and longitude.</li>
+</ul>
+
+<hr>
+
+<h2 id="response-curves-and-vjoy-curve-vjoy">Response Curves and vJoy (CURVE / VJOY)</h2>
+
+<p>Hand-drawn response curves, added in July–August 2026, then extended to vJoy axes and scripts in October 2026. Test any
+site that uses <code>VJOY</code> rows: their behaviour changed in v9.153.</p>
+
+<ul>
+  <li><strong>Hand-drawn curve editor</strong> <em>(July 2026)</em> — a new <code>CURVE</code> evaluation type: <code>&lt;S|C|B&gt;;CURVE;&lt;id&gt;;&lt;inMin&gt;;&lt;inMax&gt;;&lt;outMin&gt;;&lt;outMax&gt;[;&lt;centre&gt;]</code>. You draw the shape by dragging points under Configuration ▸ Curves. A profile is a pure 0–1 shape and the ranges are in the dictionary row, so one shape serves many variables. The input is clamped to the ends, the smooth curve never overshoots, and <strong>Save</strong> puts the new shape into use at once with no restart. Licensed under QCONFIG; without it, CURVE passes values through unchanged.</li>
+  <li><strong>Centred axes with two halves</strong> <em>(July 2026)</em> — for a yoke, rudder, cyclic or collective, a bipolar profile covers −1..+1. The halves start linked and separate on the first edit to the negative half. Each side has its own deadzone, and an optional centre value handles hardware whose neutral is not mid-travel.</li>
+  <li><strong>Grouped, tooltipped editor</strong> <em>(July 2026)</em> — titled groups, and a tooltip on every field.</li>
+  <li><strong>Tab follows the window width</strong> <em>(August 2026, v9.117)</em> — the Curves tab no longer forces the window to about 900–1000 px wide; it works at the application's own 600 × 840 minimum.</li>
+  <li><strong>Curves on vJoy axes</strong> <em>(October 2026, v9.133)</em> — add the curve id after the input range of the <code>VJOY</code> row (<code>S;VJOY;1;AXIS;1;0;0;16383;3</code>), with an optional centre value. Without the licence, or if the curve does not exist, the axis uses the straight-line map.</li>
+  <li><strong>vJoy axis fixes</strong> <em>(October 2026, v9.133)</em> — decimal values drive an axis, out-of-range values stop at the end of the axis, and a reversed range inverts correctly for any input range.</li>
+  <li><strong>vJoy start-up and messages</strong> <em>(October 2026, #779)</em> — the Switch starts without the vJoy driver. Messages say whether a device is busy, missing or free, explain once why a write failed, and name an axis not enabled in <em>Configure vJoy</em>. The bundled vJoy library is the signed v2.2.2.0 for Windows 10/11.</li>
+  <li><strong><code>VJOY</code> rows only drive vJoy</strong> <em>(October 2026, v9.153, #780)</em> — the value is no longer also sent to the simulator and to subscribed clients, as the Dictionary Field Guide always said.</li>
+  <li><strong>Curves reload live</strong> <em>(October 2026, #781)</em> — changes to <code>curves.json</code> (from another Switch, a script or a hand edit) load without a restart. <strong>Save</strong> merges with the file on disk instead of deleting curves another Switch added; an unsaved edit is kept; a broken file is reported once.</li>
+</ul>
+
+<hr>
+
+<h2 id="javascript-scripting-script-evaluation-type">JavaScript Scripting (SCRIPT evaluation type)</h2>
+
+<p>The <code>SCRIPT</code> evaluation type lets a dictionary row hand a value to a JavaScript function, which can change it, drop it
+or send other Q-codes. The feature existed but never ran; July 2026 made it work, and later releases added loop
+protection and vJoy and curve calls.</p>
+
+<ul>
+  <li><strong>Scripting engine shipped with the Switch</strong> <em>(July 2026)</em> — the JavaScript engine (Nashorn) was removed from Java 15 and later, so scripting silently never started on the Java 22 runtime. It now ships with the Switch. If it still cannot be found, the error says why.</li>
+  <li><strong>Silent-failure fixes</strong> <em>(July 2026)</em> — returning <code>null</code> now suppresses the message; the <code>B</code> (both directions) source token now matches; trailing spaces after the function name no longer cause &quot;no such method&quot;; the &quot;script function not found&quot; check at dictionary load now works.</li>
+  <li><strong>Rotary encoder example</strong> <em>(July 2026)</em> — <code>scripts/TollMAV.js</code> turns a rotary-encoder change into X-Plane fine and coarse dial commands, verified on an AW139 CCD.</li>
+  <li><strong>Scripts deployed, not bundled</strong> <em>(July 2026)</em> — <code>scripts/</code> is site-specific and not in the store package; deploy it beside the Switch. <code>enableScripting</code> has no window control: set it in <code>Switch.ini</code> with the Switch closed.</li>
+  <li><strong>Script feedback loops stopped</strong> <em>(October 2026, v9.134)</em> — a message queued by scripts is dropped after 8 hops, with &quot;SCRIPT loop stopped&quot; in the console and central logging (#668).</li>
+  <li><strong>Script calls for vJoy and curves</strong> <em>(October 2026, #779)</em> — scripts can move a vJoy axis (straight or through a curve), press a vJoy button, check that vJoy is ready and apply a curve to a value.</li>
+</ul>
+
+<hr>
+
+<h2 id="snmp-monitoring-and-control">SNMP Monitoring and Control</h2>
+
+<p>Work here spans the whole period. The Switch grew from no SNMP to a full monitoring, control and start-up platform for
+the whole simulator environment. Since v9.135 it needs the Environment licence.</p>
+
+<ul>
+  <li><strong>SNMP polling</strong> <em>(August 2025)</em> — the Switch polls networked devices (PCs, switches, UPSes) as set in <code>snmp.json</code> and sends the results to SimControl for live display.</li>
+  <li><strong>Group polling</strong> <em>(August 2025)</em> — several values are read in one pass, for less network traffic.</li>
+  <li><strong>Application control</strong> <em>(August 2025)</em> — SNMP SET commands start or stop simulator applications on other PCs, from SimControl.</li>
+  <li><strong>Wake-on-LAN</strong> <em>(August 2025)</em> — power on remote devices from SimControl. <em>(October 2025)</em> it now targets the device's own subnet, so it works across routed networks.</li>
+  <li><strong>Remote shutdown and reboot</strong> <em>(August 2025)</em> — through SNMP SET commands.</li>
+  <li><strong>Poller thread clean-up</strong> <em>(August 2025)</em> — cleaner start and stop.</li>
+  <li><strong>Trap receiver</strong> <em>(March 2026)</em> — devices with <code>&quot;trap&quot;: true</code> in <code>snmp.json</code> send status changes at once instead of waiting to be polled. Port <code>snmpTrapPort</code> (default 162); if the port cannot be opened, the Switch carries on. Traps and polling can be used together on one device.</li>
+  <li><strong>Start-up orchestration</strong> <em>(March 2026)</em> — the Switch powers on PCs and starts applications in the order set in <code>snmp.json</code>, from one SimControl command.</li>
+  <li><strong>Management page from snmp.json</strong> <em>(August 2026)</em> — optional display settings (label, group, order, critical, hidden) let the Systems Manager generate the SimControl management page. Monitoring is not affected.</li>
+  <li><strong>SNMP licensed under Environment</strong> <em>(October 2026, v9.135)</em> — SNMP polling, traps and the SimControl launch, stop, power and Wake-on-LAN commands run only with the <strong>Environment</strong> licence and <code>enableSNMP=true</code>. Without the licence the Switch logs a warning and leaves SNMP off. <strong>Check the licence before upgrading a site that uses SNMP.</strong></li>
+</ul>
+
+<hr>
+
+<h2 id="web-server-https-wss-tls">Web Server, HTTPS / WSS / TLS</h2>
+
+<p>Secure web and WebSocket connections were added in February 2026, with attention to iPads and iOS home-screen web apps.
+Plain and secure connections were made to run side by side in July 2026, and an OBS route for iPads was added in
+October 2026.</p>
+
+<p>Test this: with <code>enableTLS=true</code> and <code>obsProxy=&lt;OBS PC address&gt;:4455</code>, open SimControl on an iPad over HTTPS and check
+the banner shows STREAM OFF or STREAM LIVE (not NO STREAM) and the stream controls work. Check a desktop on
+<code>http://&lt;switch&gt;:9112</code> still works. Remove <code>obsProxy</code> and check the iPad shows no stream controls.</p>
+
+<ul>
+  <li><strong>SimControl as the default page</strong> <em>(July 2025)</em> — browsing to the Switch's address loads <code>SimControl.shtml</code>.</li>
+  <li><strong>TLS with its own certificate</strong> <em>(February 2026)</em> — <code>enableTLS=true</code> makes the Switch create a certificate and export a <code>.cer</code> file to trust on iPads and iPhones. A certificate from a certificate authority can be used instead (PKCS#12, JKS or PEM: <code>tlsKeystore</code>, <code>tlsCertFile</code>, <code>tlsKeyFile</code>).</li>
+  <li><strong>Secure port 443</strong> <em>(February 2026)</em> — HTTPS and WSS share the standard port 443, which iOS home-screen web apps need. Plain HTTP stays on port 9112.</li>
+  <li><strong>mDNS</strong> <em>(February 2026)</em> — the Switch advertises itself as <code>simcontrol.local:9112</code>. <em>(July 2026)</em> Connect no longer waits up to 15 seconds for mDNS. <em>(October 2026)</em> mDNS warnings caused by other devices no longer flood the debug pane.</li>
+  <li><strong>Plain and secure side by side</strong> <em>(July 2026, v9.116)</em> — one fixed plain WebSocket port (<code>wsPort</code>, default 8887) in both modes; <code>enableTLS</code> only adds port 443 on top. <code>localConf.ini</code> gives both the preferred and the plain address.</li>
+  <li><strong>WebSocket address correct on the plain HTTP port</strong> <em>(August 2026, v9.121)</em> — with TLS on, a browser on the plain port was told to use the secure address and failed with a certificate error. Both ports now work.</li>
+  <li><strong>SimLab and SimWTR self-contained</strong> <em>(August 2026)</em> — <code>localConf.ini</code> is written to the shared <code>site/</code> folder.</li>
+  <li><strong>No more hanging requests</strong> <em>(October 2026, #716)</em> — a folder with no start page now answers &quot;not found&quot; with a hint to check <code>wsroot</code>; other errors get a server-error answer.</li>
+  <li><strong>OBS route on the secure port</strong> <em>(October 2026, v9.167)</em> — new <code>obsProxy</code> key: port 443 passes SimControl's <code>wss://&lt;switch&gt;/obs</code> connection on to OBS on another PC, so iPads (HTTPS) can reach OBS. If OBS cannot be reached, the console says so once (#839).</li>
+  <li><strong><code>/obs</code> refused without <code>obsProxy</code></strong> <em>(October 2026, v9.168)</em> — before, it reached the Switch's own WebSocket, which made the stream controls look connected but do nothing (#839).</li>
+</ul>
+
+<hr>
+
+<h2 id="websocket-server-and-simcontrol">WebSocket Server and SimControl</h2>
+
+<p>The WebSocket server is the link between SimControl (and SimLab, SimWTR, SimTechLog) and the Switch. It was fully
+audited and hardened in July 2026.</p>
+
+<p>Test this: open SimControl in two or three browsers and reload them one at a time while the simulator runs. Check that
+no <code>WebSocket dispatcher error</code> appears in the Aggregator.</p>
+
+<ul>
+  <li><strong>SimControl v9.11 features</strong> <em>(July 2025)</em> — save the current situation to a file; custom weather scenarios and up to four quick-access situations, shared by every SimControl; <code>SimControl.ini</code> to turn optional modules on or off (Training, Out-of-Position, VPilot, Streaming); VPilot / VATSIM text ATC; a Training page (traffic, landing analysis).</li>
+  <li><strong>WebSocket fixes</strong> <em>(July 2025)</em> — messages are no longer echoed back to the sender; new browsers get the initial state (Load3); internal Switch control messages are no longer broadcast to boards; server errors (such as a missing situation file) show as a message in SimControl.</li>
+  <li><strong>JSON messages</strong> <em>(October 2025)</em> — accepted on the SimControl WebSocket from the local network.</li>
+  <li><strong>Remote control from SimControl</strong> <em>(February 2026)</em> — disconnect and restart the Switch from SimControl. Clients that drop without a clean exit are removed from SimControl's client list.</li>
+  <li><strong>Lower latency</strong> <em>(March 2026)</em> — small WebSocket messages are sent at once (Nagle off).</li>
+  <li><strong>Localiser lookup by frequency</strong> <em>(July 2026, v9.114)</em> — <code>qllzf</code> returns every localiser on an ILS frequency, nearest first, so SimControl's training map can draw the ILS approach. Also fixed for negative latitudes and longitudes (for example Sydney).</li>
+  <li><strong>Audit and hardening</strong> <em>(July 2026, v9.115)</em> — a malformed message can no longer make the server drop other messages; a failed start can no longer freeze the window; slow commands run on their own thread so they do not stall other browsers; a message claiming a 2 GB size can no longer crash the Switch (<code>wsMaxFrameSize</code>); a browser that stops reading is dropped (<code>wsMaxPendingFrames</code>); database injection in the localiser lookup fixed; optional Origin allow-list (<code>wsCheckOrigin</code>, <code>wsAllowedOrigins</code>).</li>
+  <li><strong>No lost messages while browsers come and go</strong> <em>(November 2026, v9.169)</em> — a browser that connected or disconnected during a send could make that message disappear for every browser (#841).</li>
+  <li><strong>No weather-check error after start-up</strong> <em>(November 2026, v9.169)</em> — an empty or malformed weather value no longer causes a WebSocket error about one minute after each start (#841).</li>
+</ul>
+
+<hr>
+
+<h2 id="boards-clients-and-network">Boards, Clients and Network</h2>
+
+<p>How the Switch talks to boards and other clients.</p>
+
+<ul>
+  <li><strong>PSX dispatcher stability</strong> <em>(October 2025)</em> — fixed race conditions that could freeze or crash the dispatcher under heavy traffic.</li>
+  <li><strong><code>name=</code> lock-up fixed</strong> <em>(October 2025)</em> — a <code>name=</code> command with blank fields could lock up the Switch.</li>
+  <li><strong>Gentler forced disconnect</strong> <em>(February 2026)</em> — the Switch asks a client to close and waits 2 seconds before it cuts the connection, which prevents a Wiznet lock-up that needed a power cycle.</li>
+  <li><strong>Qa codes left out of the initial data dump</strong> <em>(March 2026)</em> — new clients no longer get stale transient values.</li>
+  <li><strong>Default port filled in</strong> <em>(July 2026)</em> — changing the simulator type fills in and saves its default port; a port typed by hand is never overwritten.</li>
+  <li><strong>Board reset reasons logged</strong> <em>(September 2026, v9.124)</em> — <code>reset=&lt;reason&gt;</code> from a board is logged with its IP address, ID and name and sent to central logging, and not passed on.</li>
+  <li><strong>Faster switching</strong> <em>(September 2026, v9.126)</em> — messages are passed on as soon as they arrive, removing up to about 15 ms of delay at each step. Message order and format are unchanged.</li>
+  <li><strong>API boards receive commands from connect</strong> <em>(October 2026, v9.138)</em> — in API mode each board is subscribed to <code>Qf&lt;last IP octet&gt;</code>, the current command direction (#703).</li>
+  <li><strong>Every forwarded line ends in exactly CR LF</strong> <em>(October 2026, v9.153)</em> — whatever line ending the sender used and on any operating system, so receivers see no extra blank lines (#791).</li>
+</ul>
+
+<hr>
+
+<h2 id="arinc-protocol-support">ARINC Protocol Support</h2>
+
+<p>ARINC 740 printer support was built in the second half of 2025 and refined in early 2026 after tests with a real
+printer. ARINC 739 MCDU support started in March 2026.</p>
+
+<ul>
+  <li><strong>ARINC 740 printer</strong> <em>(August–November 2025)</em> — the cockpit printer protocol (ACARS-style printouts) with its full handshake, error logging and the <code>dropARINCOnError</code> recovery option.</li>
+  <li><strong>ARINC 740 real-printer fixes</strong> <em>(February 2026)</em> — corrected the handshake for a real printer behind an Arduino/SPI relay: the Switch tells a real printer from PSX, no longer sends a duplicate request-to-send, and waits up to 2 seconds for the acknowledgement.</li>
+  <li><strong>ARINC 740 word pacing</strong> <em>(March 2026)</em> — a configurable delay between words for slower relay hardware.</li>
+  <li><strong>ARINC 739 MCDU</strong> <em>(March 2026)</em> — first support for the two-way MCDU protocol (work in progress).</li>
+  <li><strong>VHF and HF label constants corrected</strong> <em>(November 2026, v9.172)</em> — three built-in label constants (VHF 030 and 047, HF 037) were read as octal numbers and made the wrong labels. Scripts that use them now get the right label (#669).</li>
+</ul>
+
+<hr>
+
+<h2 id="central-logging-aggregator">Central Logging (Aggregator)</h2>
+
+<p>Central logging replaced the email alerts in June 2026, became zero-configuration in July, and was made quieter and
+more meaningful from August to November 2026. Since October 2026 it needs the user's consent.</p>
+
+<p>Test this: with central logging on, start the Switch with the simulator closed and wait 2 minutes. The Aggregator must
+show one &quot;Upstream connection failed&quot;. Start the simulator: it must show &quot;Upstream connection established (after N
+failed attempts)&quot;. Close the Switch with SimMix connected: SimMix must show as <code>info</code> &quot;switch shutdown&quot;.</p>
+
+<ul>
+  <li><strong>Aggregator event forwarding</strong> <em>(June 2026)</em> — board connect and disconnect, simulator connections, WebSocket state and errors are sent in real time to the Aggregator. Events are dropped silently when it cannot be reached.</li>
+  <li><strong>Email notifications retired</strong> <em>(June 2026)</em>.</li>
+  <li><strong>On by default</strong> <em>(July 2026)</em> — a fresh install logs to the production Aggregator with no setup (#324).</li>
+  <li><strong>Per-instance token</strong> <em>(July 2026)</em> — each Switch gets and renews its own token; nothing to paste into <code>Switch.ini</code>.</li>
+  <li><strong>Alert severity made honest</strong> <em>(August 2026, v9.118)</em> — an unexpected board disconnect is a <strong>warning</strong>, not an <strong>error</strong> (it was 83% of all errors); genuine faults stay errors.</li>
+  <li><strong>Flood protection</strong> <em>(August 2026, v9.118)</em> — repeating events are rate-limited per source with a &quot;+N suppressed&quot; summary; on by default for WebSocket and monitoring; an always-on cap protects every source. Routine browser disconnects are not logged.</li>
+  <li><strong>Consent</strong> <em>(October 2026, v9.139)</em> — nothing is sent until you accept the consent notice, at start-up and each time you turn central logging on (#534).</li>
+  <li><strong>Name required</strong> <em>(October 2026, v9.141)</em> — with logging on and no licence Name, the Switch asks for a Name (email); Cancel turns logging off (#727).</li>
+  <li><strong>Simulator connection at start-up</strong> <em>(November 2026, v9.169)</em> — the connection made before central logging started is now reported. A stalled link is reported as a <code>connection</code> error, &quot;Upstream link stalled&quot; (#841).</li>
+  <li><strong>One &quot;connection failed&quot; per outage</strong> <em>(November 2026, v9.170)</em> — then at most one &quot;still failing&quot; each hour; before, a closed simulator caused about 300 events an hour.</li>
+  <li><strong>Clean shutdown</strong> <em>(November 2026, v9.170)</em> — a client that exits because the Switch is closing is logged as information, &quot;switch shutdown&quot;. A board that loses power is still a warning.</li>
+  <li><strong>Tech log forwarding</strong> <em>(November 2026, v9.171)</em> — see <em>Aircraft Tech Log</em>.</li>
+</ul>
+
+<hr>
+
+<h2 id="licensing">Licensing</h2>
+
+<ul>
+  <li><strong>Compliance monitoring licensed</strong> <em>(April 2026)</em> — see <em>Compliance Monitoring</em>.</li>
+  <li><strong>Licence gate before start-up</strong> <em>(August 2026, v9.120)</em> — when a valid <code>license.key</code> is present but the key or name in <code>Switch.ini</code> is blank or wrong, a licence window now opens <strong>before</strong> the main window, with the current values filled in. <strong>Verify</strong> on a match adopts the licence at once with no restart; <strong>Exit</strong> stops the load. A corrupt, missing or expired licence each get their own message.</li>
+  <li><strong>Base-install check</strong> <em>(September 2026, v9.123)</em> — the Switch checks that the full installation is present and stops with a coded &quot;Startup Error&quot; if a file is missing.</li>
+  <li><strong>SNMP under the Environment module</strong> <em>(October 2026, v9.135)</em> — see <em>SNMP Monitoring and Control</em>.</li>
+  <li><strong>Quieter licence notices</strong> <em>(October 2026, v9.142–v9.143)</em> — no start-up warning for a Name without a licence file; the notice reads <em>Matching License not found</em>. The licence dialog's <em>Organisation</em> is now <em>Name</em> (#672, #727).</li>
+  <li><strong>Simulator interface licences enforced</strong> <em>(October 2026, v9.146)</em> — the licence check for interfaces never worked. One licence map now drives the interface list, the selection and the connect check (also for a hand-edited <code>Switch.ini</code>). DCS has its own licence bit. PSX, JeeHell, Reentry and FlightGear are free. <strong>Licence keys without the right bit lose those interfaces on upgrade.</strong></li>
+  <li><strong>Free tier without <code>license.key</code></strong> <em>(October 2026, v9.149)</em> — now starts instead of stopping with <em>Startup Error 0x8007000E</em>.</li>
+</ul>
+
+<hr>
+
+<h2 id="auto-update">Auto-Update</h2>
+
+<ul>
+  <li><strong>Signed packages</strong> <em>(May 2026)</em> — the updater checks the package signature and every file's checksum before it installs anything.</li>
+  <li><strong>One-click updates</strong> <em>(August 2026, v9.121)</em> — <strong>Download &amp; Update</strong> downloads, checks, installs and restarts. About ▸ <strong>Check For Updates</strong> runs the check on request. Version comparison fixed (<code>9.120</code> is newer than <code>9.99</code>).</li>
+  <li><strong>Self-update fixed on Windows</strong> <em>(September 2026)</em> — the updater runs from a separate copy, so it can replace the running program file; an error explains when a file is in use.</li>
+  <li><strong>Update check needs central logging</strong> <em>(October 2026, v9.139)</em> — the automatic check runs only while central logging is on; Check For Updates says so when it is off (#534).</li>
+  <li><strong>Safer self-update</strong> <em>(October 2026, v9.140)</em> — an update needs a valid signature, a checksum for every file, paths inside the install folder, and must name the SimStack Switch and a newer version; otherwise nothing changes (#720).</li>
+  <li><strong>Native update windows</strong> <em>(October 2026, v9.144)</em> — the update windows use the Windows look.</li>
+  <li><strong>Update check uses the new update server</strong> <em>(December 2026, 9.173 hotfix)</em> — the check reads the GitHub Pages update server that the release tools publish to, not the old website address (which still advertised 7.0). A moved address (<code>verurl=</code>) is followed in the same check, and <strong>Visit Website</strong> opens the website again.</li>
+</ul>
+
+<hr>
+
+<h2 id="settings-and-main-window">Settings and Main Window</h2>
+
+<p>Test this: delete or empty <code>Switch.ini</code> and start the Switch; close it while minimised and start it again.</p>
+
+<ul>
+  <li><strong>Switch name</strong> <em>(October 2025)</em> — set the display name on the Configuration page.</li>
+  <li><strong>SimControl folder set from the window</strong> <em>(August 2025)</em> — Configuration page.</li>
+  <li><strong>RX/TX counters on the Upstream panel</strong> <em>(October 2025)</em>.</li>
+  <li><strong>Less flicker</strong> <em>(October 2025)</em> — in the Switch window.</li>
+  <li><strong>Safer <code>Switch.ini</code> reading</strong> <em>(February 2026)</em> — malformed or half-written entries no longer cause problems.</li>
+  <li><strong>Shutdown permission kept after a restart</strong> <em>(October 2026)</em> — it was saved under one name and read under another.</li>
+  <li><strong>Settings restore themselves from the backup</strong> <em>(October 2026, v9.155)</em> — a missing or empty <code>Switch.ini</code> is restored from its <code>.bak</code> automatically; each settings file keeps its own backup; an empty file no longer replaces a good backup (#803).</li>
+  <li><strong>The window no longer opens off-screen</strong> <em>(October 2026, v9.156)</em> — the position is saved only when the window is not minimised, and a position on no connected monitor opens centred.</li>
+</ul>
+
+<hr>
+
+<h2 id="compliance-monitoring">Compliance Monitoring</h2>
+
+<ul>
+  <li><strong>Round-trip latency monitoring</strong> <em>(April 2026)</em> — a licensed feature. Boards in <code>complianceList</code> get regular pings; the round-trip time shows as a bar that turns red above <code>complianceMax</code> (default 100 ms). Use it to find slow or overloaded hardware.</li>
+</ul>
+
+<hr>
+
+<h2 id="external-equations">External Equations</h2>
+
+<ul>
+  <li><strong>External equation processing</strong> <em>(March 2026)</em> — Switch variables can be evaluated through equations defined outside the dictionary, without changing the dictionary.</li>
+</ul>
+
+<hr>
+
+<h2 id="performance-and-stability">Performance and Stability</h2>
+
+<ul>
+  <li><strong>Lower CPU use</strong> <em>(September 2025)</em> — when idle and in normal switching.</li>
+  <li><strong>Binary long conversion fix</strong> <em>(September 2025)</em> — long whole numbers in binary form are converted correctly.</li>
+  <li><strong>SNMP and display speed-ups</strong> <em>(January 2026)</em>.</li>
+  <li><strong>ProSim and X-Plane error reporting</strong> <em>(February 2026)</em> — connection and data errors are reported instead of being lost.</li>
+  <li><strong>Faster switching</strong> <em>(September 2026, v9.126)</em> — see <em>Boards, Clients and Network</em>.</li>
+</ul>
+
+<hr>
+
+<h2 id="documentation-and-tooling">Documentation and Tooling</h2>
+
+<p>All guides are now Markdown sources in <code>docs/</code>, with HTML and Word generated from them, drawn diagrams and real
+screenshots.</p>
+
+<ul>
+  <li><strong>Docs moved to Markdown source</strong> <em>(July 2026)</em> — the TLS reference and the hand-written HTML guides.</li>
+  <li><strong>Simplified Technical English</strong> <em>(August 2026, v9.118)</em> — the scripting, CANbus, evaluation, TLS, iPad and ARINC 739 guides were rewritten (relaxed to the plainer house style in October 2026).</li>
+  <li><strong>Application standard</strong> <em>(August 2026)</em> — version source, pre-commit hook, and build output no longer tracked.</li>
+  <li><strong>Builds identify their source</strong> <em>(August 2026, v9.122)</em> — the program file records the code version it was built from.</li>
+  <li><strong>SimStack Switch User Guide</strong> <em>(October 2026)</em> — replaces the v9 Word manual; covers every tab, the free and licensed functions, with new diagrams and screenshots.</li>
+  <li><strong>Guides in the house style, with drawn diagrams</strong> <em>(October 2026)</em> — errors found against the code corrected; the TLS guides moved into <code>docs/</code>.</li>
+  <li><strong>Guide versions and corrections</strong> <em>(October 2026, v9.137)</em> — every guide shows its version and date; screenshots show the current version; the Evaluation is column 9 (#688).</li>
+  <li><strong>Reference files and generated guides</strong> <em>(October 2026, #773, #774, #776)</em> — the settings catalogue, dictionary rules and script API description ship beside the Switch. The build generates the <strong>Switch Settings Reference</strong>, the <strong>Dictionary Field Guide</strong> and chapter 14 of the <strong>Custom Scripting User Guide 2.0</strong> from them.</li>
+  <li><strong>Tech log guides</strong> <em>(October 2026, v9.162–v9.166)</em> — the User Guide's tech log chapter, and the new <em>Tech Log Site Upgrade</em> guide (#826).</li>
+  <li><strong>OBS on iPads</strong> <em>(October 2026, v9.167–v9.168)</em> — TLS Technical Reference, TLS iPad Setup Guide, User Guide and Settings Reference cover <code>obsProxy</code> and the NO STREAM troubleshooting (#839).</li>
+  <li><strong>Reconnection and central logging</strong> <em>(November 2026, v9.169–v9.171)</em> — the 10-second stall rule, a troubleshooting entry for values that stop changing, a table of central-logging events, and tech log forwarding.</li>
+  <li><strong>Holding X-Plane commands</strong> <em>(November 2026, v9.173)</em> — User Guide troubleshooting rows and Dictionary Field Guide section 8.4.</li>
+</ul>
+
+<hr>
+
+<p><strong>Before this period:</strong> v9.10 and earlier (to March 2025) — upstream UP/DN data indicators, printable characters only
+to PSX, SimControl fixes (gear and malfunction reset, button highlight) and voltage left out of reposition.</p>
+
+<hr>
+
+<p><em>Changelog covers SimStack Switch v9.11 to v9.173 (July 2025 – November 2026). The version number is stored in
+<code>src/SimStackSwitch/Master.java</code>. The number after the point is a counter that goes up by one for each release commit,
+so 9.99 is followed by 9.100, and 9.120 is newer than 9.99. For release notes by date see <code>CHANGELOG_v9.173.md</code>.</em></p>
+
+
+
+</body>
+</html>

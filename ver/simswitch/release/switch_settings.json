@@ -1,0 +1,1483 @@
+{
+  "_comment": "Switch.ini setting catalog, owned by SwitchFS (#773): it ships beside the Switch and the Systems Manager bundles a copy. Check it against the code with tools/check_settings_catalog.py. Keys in Switch.ini not listed here appear under 'Uncatalogued'.",
+  "_schema": {
+    "key": "Switch.ini key (case-sensitive).",
+    "label": "Short name shown in the Systems Manager.",
+    "description": "What the setting does (also the Systems Manager tooltip).",
+    "type": "boolean | integer | number | string | enum | path.",
+    "rawType": "The value form in Switch.ini (kept from the first catalog).",
+    "section": "Group in the Systems Manager; one of 'sections'.",
+    "default": "The value the Switch uses when the key is ABSENT (checked against IniLoad.java).",
+    "example": "Optional: a typical value, for guidance only.",
+    "options": "enum: the allowed values.",
+    "unit": "Optional: ms, s, Hz, ...",
+    "range": "Optional: [min, max] for numbers.",
+    "aliases": "Optional: older key names the Switch still reads, as strings or {key, inverted}.",
+    "deprecated": "Optional: why the key is no longer used / what replaces it.",
+    "since": "Optional: the Switch version that added the key.",
+    "restart_required": "Optional: true if the Switch must restart to use a new value.",
+    "hand_edit_only": "Optional: true if the Switch window has no control for it (or the Switch writes it).",
+    "licensing": "Optional: the licensed module the setting belongs to (Switch User Guide, What needs a licence).",
+    "gui": "Where the Switch window shows it (Tab/Sub-tab/Control), empty if nowhere.",
+    "notes_md": "Optional: longer Markdown notes for the generated reference. At the top level: notes about the whole file (shown at the top of the Settings Reference)."
+  },
+  "sections": [
+    "Identity & Window",
+    "Upstream Simulator",
+    "X-Plane",
+    "DCS World",
+    "FlightGear",
+    "Clients",
+    "Dictionary & Data",
+    "Scripting",
+    "SimControl Web",
+    "WebSocket",
+    "TLS (HTTPS / WSS)",
+    "Monitoring (SNMP)",
+    "Event Logging (Aggregator)",
+    "Email Notifications",
+    "SimStack View (SVP)",
+    "Printers (ARINC 740)",
+    "FAA Compliance",
+    "Logging & Debug",
+    "License",
+    "Tech Log",
+    "Internal",
+    "Uncatalogued"
+  ],
+  "settings": [
+    {
+      "key": "alwaysOnTop",
+      "label": "Always on Top",
+      "description": "The Switch window stays above all other windows.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Identity & Window",
+      "default": "false",
+      "gui": "Configuration/General/Always on Top"
+    },
+    {
+      "key": "minToSysTray",
+      "label": "Minimise to Tray",
+      "description": "The Switch minimises to the system tray instead of the taskbar.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Identity & Window",
+      "default": "false",
+      "gui": "Configuration/General/Minimise to Tray"
+    },
+    {
+      "key": "vercheck",
+      "label": "Check for updates",
+      "description": "Check for a newer Switch version at start-up. The Systems Manager / Switch window ties it to event logging: the update check is on only while logging is on.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Identity & Window",
+      "default": "true",
+      "aliases": [
+        {
+          "key": "skipUpdateCheck",
+          "inverted": true
+        }
+      ],
+      "since": "9.135",
+      "gui": ""
+    },
+    {
+      "key": "skipUpdateCheck",
+      "label": "skipUpdateCheck",
+      "description": "Older, inverted form of vercheck (skipUpdateCheck=true is vercheck=false).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Identity & Window",
+      "default": "false",
+      "deprecated": "Use vercheck. The Switch still writes skipUpdateCheck as a mirror of vercheck for older tools, and reads it only when vercheck is absent."
+    },
+    {
+      "key": "startMinimised",
+      "label": "Start Minimised",
+      "description": "The Switch minimises (to the taskbar, or the tray with minToSysTray) when it starts.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Identity & Window",
+      "default": "false",
+      "gui": "Configuration/General/Start Minimised"
+    },
+    {
+      "key": "switchCode",
+      "label": "This ID",
+      "description": "A three-character ID for this Switch. Other network clients show it as the ID.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Identity & Window",
+      "default": "SW1",
+      "gui": "Configuration/General/This ID",
+      "restart_required": true
+    },
+    {
+      "key": "switchName",
+      "label": "This Name",
+      "description": "The name of this Switch. Other network clients show it as the client description.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Identity & Window",
+      "default": "SimStack Switch",
+      "gui": "Configuration/General/This Name",
+      "restart_required": true
+    },
+    {
+      "key": "themeStyle",
+      "label": "Theme",
+      "description": "The window theme: Dark or Light.",
+      "type": "integer",
+      "rawType": "binary",
+      "section": "Identity & Window",
+      "default": "0",
+      "gui": "Configuration/General/Theme"
+    },
+    {
+      "key": "WinSizeX",
+      "label": "WinSizeX",
+      "description": "Window width in pixels. Saved by the Switch.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Identity & Window",
+      "default": "0"
+    },
+    {
+      "key": "WinSizeY",
+      "label": "WinSizeY",
+      "description": "Window height in pixels. Saved by the Switch.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Identity & Window",
+      "default": "0"
+    },
+    {
+      "key": "Winx",
+      "label": "Winx",
+      "description": "Window location (x) in pixels. Saved by the Switch.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Identity & Window",
+      "default": "0"
+    },
+    {
+      "key": "Winy",
+      "label": "Winy",
+      "description": "Window location (y) in pixels. Saved by the Switch.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Identity & Window",
+      "default": "0"
+    },
+    {
+      "key": "connectOnStart",
+      "label": "Begin automatically on Start",
+      "description": "The Switch starts and connects to the simulator each time you open it, so you do not need to click Start.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Upstream Simulator",
+      "default": "false",
+      "gui": "Configuration/General/Begin automatically on Start"
+    },
+    {
+      "key": "crashInhibSec",
+      "label": "crashInhibSec",
+      "description": "How long, in seconds, crash detection is blocked after a situation load or an aircraft reposition (sent to PSX as Qi225).",
+      "type": "string",
+      "rawType": "string",
+      "section": "Upstream Simulator",
+      "default": "10",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "exitWithP3D",
+      "label": "exitWithP3D",
+      "description": "if Simconnect closes, terminate SimSwitch",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Upstream Simulator",
+      "default": "false"
+    },
+    {
+      "key": "JeeHellFSUIPC",
+      "label": "JeeHellFSUIPC",
+      "description": "When JeeHell selected, connect to FSUIPC for position data",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Upstream Simulator",
+      "default": "false"
+    },
+    {
+      "key": "keepalive",
+      "label": "Keepalive",
+      "description": "Turns on TCP keep-alive packets on each board connection.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Upstream Simulator",
+      "default": "false",
+      "gui": "Configuration/General/Keepalive"
+    },
+    {
+      "key": "keepaliveClient",
+      "label": "Keepalive Data",
+      "description": "Sends a ka data message to a board when no other data went to it for keepaliveInterval.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Upstream Simulator",
+      "default": "false",
+      "gui": "Configuration/General/Keepalive Data"
+    },
+    {
+      "key": "keepaliveInterval",
+      "label": "keepaliveInterval",
+      "description": "Time without data, in ms, after which keepaliveClient sends a ka message.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Upstream Simulator",
+      "default": "2000"
+    },
+    {
+      "key": "pollRate1",
+      "label": "pollRate1",
+      "description": "Simconnect & FSUIPC group 1 poll rate - 500ms or framerate * .5",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Upstream Simulator",
+      "default": "500"
+    },
+    {
+      "key": "pollRate2",
+      "label": "pollRate2",
+      "description": "Simconnect & FSUIPC group 2 poll rate - 1000ms or framerate * 1",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Upstream Simulator",
+      "default": "1000"
+    },
+    {
+      "key": "pollRate3",
+      "label": "pollRate3",
+      "description": "Simconnect & FSUIPC group 3 poll rate - 5000ms or framerate * 5",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Upstream Simulator",
+      "default": "5000"
+    },
+    {
+      "key": "reconnectOnError",
+      "label": "Reconnect on error",
+      "description": "The Switch keeps trying to connect to the simulator until it succeeds.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Upstream Simulator",
+      "default": "false",
+      "gui": "Configuration/General/Reconnect on error"
+    },
+    {
+      "key": "serverIP",
+      "label": "IP Address",
+      "description": "The address of the computer that runs the simulator. Use 127.0.0.1 when it runs on this computer.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Upstream Simulator",
+      "default": "",
+      "gui": "Configuration/General/IP Address",
+      "example": "127.0.0.1"
+    },
+    {
+      "key": "serverPort",
+      "label": "Port",
+      "description": "The simulator's port. The window fills in the default for the type when you change the type.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Upstream Simulator",
+      "default": "",
+      "gui": "Configuration/General/Port",
+      "example": "10747"
+    },
+    {
+      "key": "simType",
+      "label": "simType",
+      "description": "The simulator the Switch connects to (for example PSX, X-Plane, DCS, SimConnect, FlightGear, API). Licensed-only types appear in the window only when the licence includes them. X-Plane has two types: 21 = X-Plane Plugin (SimData plugin, port 49009) - the only X-Plane type that can HOLD a command (begin/end); 22 = X-Plane Direct (native UDP, port 49000, no plugin) - commands execute once only.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Upstream Simulator",
+      "default": "4",
+      "gui": "Configuration/General/Type"
+    },
+    {
+      "key": "xpDirectNoDataTimeout",
+      "label": "xpDirectNoDataTimeout",
+      "description": "X-Plane Direct: show No Data after this many ms without data from X-Plane. While No Data shows, board writes are not sent to X-Plane.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "X-Plane",
+      "default": "5000"
+    },
+    {
+      "key": "xpDirectTeardownTimeout",
+      "label": "xpDirectTeardownTimeout",
+      "description": "X-Plane UDP timeout before automatic disconnect and teardown (ms)",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "X-Plane",
+      "default": "30000"
+    },
+    {
+      "key": "xplaneUpdateInterval",
+      "label": "xplaneUpdateInterval",
+      "description": "Default delay for XPlane updates to prevent race",
+      "type": "float",
+      "rawType": "float",
+      "section": "X-Plane",
+      "default": "0.03"
+    },
+    {
+      "key": "xpPluginReadTimeout",
+      "label": "xpPluginReadTimeout",
+      "description": "X-Plane plugin mode (XPPLUGIN): UDP socket read timeout, in ms.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "X-Plane",
+      "default": 1000,
+      "gui": "",
+      "aliases": [
+        "xpUdpReadTimeout"
+      ]
+    },
+    {
+      "key": "xpPluginNoDataTimeout",
+      "label": "xpPluginNoDataTimeout",
+      "description": "X-Plane plugin mode: show 'No Data' after this many ms without traffic (stage 1). While No Data shows, board writes are not sent to X-Plane.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "X-Plane",
+      "default": 5000,
+      "gui": "",
+      "aliases": [
+        "xpUdpNoDataTimeout"
+      ]
+    },
+    {
+      "key": "xpPluginTeardownTimeout",
+      "label": "xpPluginTeardownTimeout",
+      "description": "X-Plane plugin mode: tear down and reconnect after this many ms without traffic (stage 2).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "X-Plane",
+      "default": 30000,
+      "gui": "",
+      "aliases": [
+        "xpUdpTeardownTimeout"
+      ]
+    },
+    {
+      "key": "dcsExportGroup",
+      "label": "dcsExportGroup",
+      "description": "DCS-BIOS export multicast group the Switch listens on for cockpit data.",
+      "type": "string",
+      "rawType": "string",
+      "section": "DCS World",
+      "default": "239.255.50.10",
+      "gui": ""
+    },
+    {
+      "key": "dcsExportPort",
+      "label": "dcsExportPort",
+      "description": "DCS-BIOS export (cockpit state) UDP port.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "DCS World",
+      "default": 5010,
+      "gui": ""
+    },
+    {
+      "key": "dcsCommandPort",
+      "label": "dcsCommandPort",
+      "description": "DCS-BIOS import (command) UDP port the Switch sends cockpit commands to.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "DCS World",
+      "default": 7778,
+      "gui": ""
+    },
+    {
+      "key": "dcsSimCommandPort",
+      "label": "dcsSimCommandPort",
+      "description": "SimStackControl.lua hook: UDP port for sim-control commands (Switch to DCS: pause, stop/reload/load mission).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "DCS World",
+      "default": 7779,
+      "gui": ""
+    },
+    {
+      "key": "dcsSimStatePort",
+      "label": "dcsSimStatePort",
+      "description": "SimStackControl.lua hook: UDP port for sim status (DCS to Switch: pause, mission name and time).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "DCS World",
+      "default": 7780,
+      "gui": ""
+    },
+    {
+      "key": "dcsNoDataTimeout",
+      "label": "dcsNoDataTimeout",
+      "description": "DCS: show 'No Data' after this many ms without traffic (stage 1).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "DCS World",
+      "default": 5000,
+      "gui": ""
+    },
+    {
+      "key": "dcsTeardownTimeout",
+      "label": "dcsTeardownTimeout",
+      "description": "DCS: tear the link down and reconnect after this many ms without traffic (stage 2).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "DCS World",
+      "default": 30000,
+      "gui": ""
+    },
+    {
+      "key": "flightgearUpdateRate",
+      "label": "flightgearUpdateRate",
+      "description": "FlightGear UDP update frequency in Hz",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "FlightGear",
+      "default": "10"
+    },
+    {
+      "key": "flightgearXmlPath",
+      "label": "flightgearXmlPath",
+      "description": "Path to FlightGear XML protocol definition file",
+      "type": "string",
+      "rawType": "string",
+      "section": "FlightGear",
+      "default": "Protocol/SimStackSwitch.xml"
+    },
+    {
+      "key": "serverPort2",
+      "label": "serverPort2",
+      "description": "FlightGear: UDP input port that FlightGear listens on; the Switch sends board values to it (window: Port 2, shown only for FlightGear). FlightGear sends its data to the Switch on Port (serverPort, default 6789).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "FlightGear",
+      "default": "6790"
+    },
+    {
+      "key": "appList",
+      "label": "appList",
+      "description": "The expected boards: a comma-separated list of their three-character codes. Show Expected Clients lists them in the client table, so a missing board is visible.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Clients",
+      "default": "",
+      "example": "PAC,ELE,FUL"
+    },
+    {
+      "key": "chatReadOnly",
+      "label": "chatReadOnly",
+      "description": "Allow chat messages from clients even when enableReadOnly is on.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false"
+    },
+    {
+      "key": "clientPort",
+      "label": "SimStack Switch Hosting Port",
+      "description": "The port where the Switch listens for boards. Boards must use the same port (SERVER_PORT).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Clients",
+      "default": "10748",
+      "gui": "Configuration/General/SimStack Switch Hosting Port"
+    },
+    {
+      "key": "enableClientQe",
+      "label": "Client Qe",
+      "description": "Sends all environment (Qe) values to all network clients, also to clients without a notify list.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false",
+      "gui": "Configuration/SimControl/Client Qe",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "enableJoyTln",
+      "label": "enableJoyTln",
+      "description": "Enable translation of joystick input to vJoy virtual devices.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false"
+    },
+    {
+      "key": "enableLexicon",
+      "label": "Lexicon",
+      "description": "PSX only. Sends the PSX lexicon to clients when they connect.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false",
+      "gui": "Configuration/General/Lexicon"
+    },
+    {
+      "key": "enableOptimiser",
+      "label": "enableOptimiser",
+      "description": "Send each client only the variables it asked for, from an optimised cache. Leave true.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false"
+    },
+    {
+      "key": "enableReadOnly",
+      "label": "Only Allow clients to Receive Data",
+      "description": "Boards receive data but cannot send data to the simulator. The Upstream panel shows Read Only.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false",
+      "gui": "Configuration/General/Only Allow clients to Receive Data"
+    },
+    {
+      "key": "highlightUnknown",
+      "label": "Highlight Unknown Clients",
+      "description": "Shows boards that are not on the expected list (appList) in yellow.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false",
+      "gui": "Configuration/General/Highlight Unknown Clients"
+    },
+    {
+      "key": "inhibitIPNotify",
+      "label": "inhibitIPNotify",
+      "description": "API simulator type only: do not notify clients of their IP (overrides the default IP filter for API clients).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false"
+    },
+    {
+      "key": "maxqueue",
+      "label": "maxqueue",
+      "description": "max backlog client queue entries before clients are kicked",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Clients",
+      "default": "10000"
+    },
+    {
+      "key": "showAddons",
+      "label": "Show expected clients",
+      "description": "Shows the expected boards in the client table, so you can see which are missing.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": "false",
+      "gui": "Configuration/General/Show expected clients"
+    },
+    {
+      "key": "enableAddons",
+      "label": "enableAddons",
+      "description": "Allow addon clients (for example vPilot, the Switch web addons) to register and exchange addon= messages.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Clients",
+      "default": true,
+      "gui": ""
+    },
+    {
+      "key": "dataDictionary",
+      "label": "Dictionary",
+      "description": "The data dictionary file name, in dataDir. In the window, Set selects the file, Reload reads it again after you edit it and Clear removes the setting.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Dictionary & Data",
+      "default": "",
+      "gui": "Configuration/General/Dictionary",
+      "example": "PSX_dictionary.csv"
+    },
+    {
+      "key": "dataDir",
+      "label": "Dictionary",
+      "description": "The folder of the data dictionary file (dataDictionary). The window sets it with the file.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Dictionary & Data",
+      "default": "",
+      "gui": "Configuration/General/Dictionary",
+      "example": "D:\\SimStack\\Switch\\data"
+    },
+    {
+      "key": "curvesFile",
+      "label": "curvesFile",
+      "description": "File (in dataDir) holding the axis response curves edited on the Switch's Curves tab.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Dictionary & Data",
+      "default": "curves.json",
+      "gui": "",
+      "licensing": "Configuration module (Curves)"
+    },
+    {
+      "key": "enableScripting",
+      "label": "enableScripting",
+      "description": "Turns the JavaScript engine for SCRIPT evaluations on. There is no control in the Switch window: edit Switch.ini.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Scripting",
+      "default": "false"
+    },
+    {
+      "key": "scriptDirectory",
+      "label": "scriptDirectory",
+      "description": "The folder that holds the .js script files: relative to Switch.ini, or an absolute path. Only the top level is read.",
+      "type": "string",
+      "rawType": "path",
+      "section": "Scripting",
+      "default": "scripts"
+    },
+    {
+      "key": "scriptReloadInterval",
+      "label": "scriptReloadInterval",
+      "description": "How often, in ms, the Switch checks the script files for changes and reloads them.",
+      "type": "integer",
+      "rawType": "ms",
+      "section": "Scripting",
+      "default": "5000",
+      "unit": "ms"
+    },
+    {
+      "key": "activeSkyIP",
+      "label": "ActiveSky Server IP",
+      "description": "The address of the ActiveSky PC that the Switch sends weather to.",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": "127.0.0.1",
+      "gui": "Configuration/SimControl/ActiveSky Server IP",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "enableAS",
+      "label": "Enable ActiveSky",
+      "description": "Sends weather to ActiveSky (activeSkyIP).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimControl Web",
+      "default": "false",
+      "gui": "Configuration/SimControl/Enable ActiveSky",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "enableWebServer",
+      "label": "Enable Web Feed",
+      "description": "Turns on the web server that hosts SimControl, on webPort.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimControl Web",
+      "default": "false",
+      "gui": "Configuration/SimControl/Enable Web Feed",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "homeIcao",
+      "label": "Home Airport ICAO",
+      "description": "The home airport for quick selection in SimControl.",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": "YSSY",
+      "gui": "Configuration/SimControl/Home Airport ICAO",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "navDb",
+      "label": "NavData database file",
+      "description": "The navigation database file used for routes and airports, in navDbDir.",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": "",
+      "gui": "Configuration/SimControl/NavData database file",
+      "example": "simcontrol.navdb",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "navDbDir",
+      "label": "NavData database file",
+      "description": "The folder of the navigation database (navDb).",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": "",
+      "gui": "Configuration/SimControl/NavData database file",
+      "example": "D:\\SimStack\\Switch\\nav",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "sitDir",
+      "label": "path to Situations",
+      "description": "The folder of the saved simulator situations.",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": "",
+      "gui": "Configuration/SimControl/path to Situations",
+      "example": "D:\\fslib\\Aerowinx\\Situations",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "webPort",
+      "label": "Port",
+      "description": "The HTTP port of the SimControl web server.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "SimControl Web",
+      "default": "9112",
+      "gui": "Configuration/SimControl/Port",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsip",
+      "label": "Web Server IP",
+      "description": "The address that browsers use to reach the WebSocket server.",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": "127.0.0.1",
+      "gui": "Configuration/SimControl/Web Server IP",
+      "example": "192.168.1.10",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsroot",
+      "label": "wsroot",
+      "description": "The folder that holds the SimControl pages (the built site, with SimControl.shtml).",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimControl Web",
+      "default": ".",
+      "example": "C:\\SimStack\\SimControl",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsPort",
+      "label": "wsPort",
+      "description": "Plain WebSocket port for SimControl, SimLab and other browser clients. With TLS on, the multiplexer routes 443 to this port.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "WebSocket",
+      "default": 8887,
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsConnectionLostTimeout",
+      "label": "wsConnectionLostTimeout",
+      "description": "Seconds without a pong before the Switch drops a WebSocket client as lost.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "WebSocket",
+      "default": 25,
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsMaxFrameSize",
+      "label": "wsMaxFrameSize",
+      "description": "Largest WebSocket frame accepted from a client, in bytes.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "WebSocket",
+      "default": 262144,
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "enableTechLog",
+      "label": "enableTechLog",
+      "description": "Serves the aircraft tech log (real simulator faults only) to SimControl and SimEvent over the WebSocket (tlog: commands). Not licensed. Edit Switch.ini with the Switch closed, or the Switch writes its old value back on exit.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Tech Log",
+      "default": "false",
+      "gui": "",
+      "since": "9.157",
+      "hand_edit_only": true
+    },
+    {
+      "key": "techLogDb",
+      "label": "techLogDb",
+      "description": "The tech log SQLite file: relative to Switch.ini, or an absolute path. A copy is kept beside it with .bak added (techlog.db.bak) and restored automatically if the file is missing or empty.",
+      "type": "string",
+      "rawType": "path",
+      "section": "Tech Log",
+      "default": "techlog.db",
+      "gui": "",
+      "since": "9.157",
+      "hand_edit_only": true
+    },
+    {
+      "key": "techLogForward",
+      "label": "techLogForward",
+      "description": "Sends the tech log entries (each fault with all its actions) to the central Aggregator while central logging is on, for its Tech Log pages. Very low priority: a few entries a minute, paused while the Switch is busy, kept and sent later when the Aggregator cannot be reached. false = keep the tech log on this Switch only. Edit Switch.ini with the Switch closed.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Tech Log",
+      "default": "true",
+      "gui": "",
+      "since": "9.171",
+      "hand_edit_only": true
+    },
+    {
+      "key": "cmcHistoryPath",
+      "label": "cmcHistoryPath",
+      "description": "CMC-PSX's fault history file (FaultHistory.log in the CMC-PSX folder; a UNC path such as \\\\SIMPC\\CMC-PSX\\FaultHistory.log is fine). A tech log entry raised with a CMC message is added to this file, so the CMC shows the same fault. The Switch writes it only while CMC-PSX is not running (CMC-PSX reads it at start-up and rewrites it on exit), keeps a timestamped copy of the old file (the newest 10, FaultHistory.log.bak-*) and never writes a file it cannot read. Blank = no CMC entries.",
+      "type": "string",
+      "rawType": "path",
+      "section": "Tech Log",
+      "default": "",
+      "example": "\\\\SIMPC\\CMC-PSX\\FaultHistory.log",
+      "gui": "",
+      "since": "9.160",
+      "hand_edit_only": true
+    },
+    {
+      "key": "cmcMessagesFile",
+      "label": "cmcMessagesFile",
+      "description": "The CMC message list for the tech log's CMC message picker, made from your CMC-PSX.jar by tools/cmc_messages.py (run it again after a CMC-PSX update). Relative to Switch.ini, or an absolute path. Without it no CMC message can be picked.",
+      "type": "string",
+      "rawType": "path",
+      "section": "Tech Log",
+      "default": "cmc_messages.json",
+      "gui": "",
+      "since": "9.160",
+      "hand_edit_only": true
+    },
+    {
+      "key": "wsMaxPendingFrames",
+      "label": "wsMaxPendingFrames",
+      "description": "Maximum frames queued for one slow WebSocket client before it is dropped.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "WebSocket",
+      "default": 2000,
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsCheckOrigin",
+      "label": "wsCheckOrigin",
+      "description": "Reject WebSocket connections whose Origin header is not in wsAllowedOrigins.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "WebSocket",
+      "default": false,
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "wsAllowedOrigins",
+      "label": "wsAllowedOrigins",
+      "description": "Comma-separated list of allowed WebSocket Origin values (used when wsCheckOrigin is true).",
+      "type": "string",
+      "rawType": "string",
+      "section": "WebSocket",
+      "default": "",
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "enableTLS",
+      "label": "enableTLS",
+      "description": "Enable TLS encryption (HTTPS/WSS) via multiplexer on port 443",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "TLS (HTTPS / WSS)",
+      "default": "false",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "tlsKeystore",
+      "label": "tlsKeystore",
+      "description": "Path to an external PKCS#12 or JKS keystore for TLS. Blank = the Switch's built-in certificate.",
+      "type": "string",
+      "rawType": "string",
+      "section": "TLS (HTTPS / WSS)",
+      "default": "",
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "tlsKeystorePass",
+      "label": "tlsKeystorePass",
+      "description": "Password for tlsKeystore.",
+      "type": "string",
+      "rawType": "string",
+      "section": "TLS (HTTPS / WSS)",
+      "default": "",
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "tlsCertFile",
+      "label": "tlsCertFile",
+      "description": "Path to an external PEM certificate for TLS (use with tlsKeyFile, as an alternative to tlsKeystore).",
+      "type": "string",
+      "rawType": "string",
+      "section": "TLS (HTTPS / WSS)",
+      "default": "",
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "tlsKeyFile",
+      "label": "tlsKeyFile",
+      "description": "Path to the PEM private key that matches tlsCertFile.",
+      "type": "string",
+      "rawType": "string",
+      "section": "TLS (HTTPS / WSS)",
+      "default": "",
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "obsProxy",
+      "label": "obsProxy",
+      "description": "host:port of the OBS WebSocket server on the streaming PC (port 4455 if left out). When set, the TLS multiplexer on 443 sends WebSocket upgrades for /obs to it, so SimControl on an HTTPS page (iPads) can reach OBS as wss://<switch>/obs. Empty = off.",
+      "type": "string",
+      "rawType": "string",
+      "section": "TLS (HTTPS / WSS)",
+      "default": "",
+      "example": "192.168.1.20:4455",
+      "since": "9.167",
+      "gui": "",
+      "licensing": "Web Server module"
+    },
+    {
+      "key": "debugTraps",
+      "label": "debugTraps",
+      "description": "Enable debug output for SNMP trap receiver",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Monitoring (SNMP)",
+      "default": "false",
+      "licensing": "Environment module"
+    },
+    {
+      "key": "enableShutdown",
+      "label": "enableShutdown",
+      "description": "Allow remote shutdown / restart commands to the managed PCs (SNMP set from the Control pages).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Monitoring (SNMP)",
+      "default": "false",
+      "aliases": [
+        "enableShutdowns"
+      ],
+      "licensing": "Environment module"
+    },
+    {
+      "key": "enableSNMP",
+      "label": "enableSNMP",
+      "description": "Turns SNMP monitoring and management of the devices in snmp.json on. There is no control in the Switch window: edit Switch.ini.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Monitoring (SNMP)",
+      "default": "false",
+      "licensing": "Environment module",
+      "notes_md": "The Switch starts SNMP only when **both** are true: its licence includes the **Environment** module, and `enableSNMP=true`. Without the Environment licence the Switch does not start SNMP at all (from version 9.135), so SimControl shows no workstation or application status."
+    },
+    {
+      "key": "snmpServerPort",
+      "label": "snmpServerPort",
+      "description": "Port exposing SNMP for this App (SimSwitch)",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Monitoring (SNMP)",
+      "default": "1161",
+      "licensing": "Environment module"
+    },
+    {
+      "key": "snmpTrapPort",
+      "label": "snmpTrapPort",
+      "description": "UDP port for receiving SNMP trap notifications",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Monitoring (SNMP)",
+      "default": "162",
+      "licensing": "Environment module"
+    },
+    {
+      "key": "aggregatorEnabled",
+      "label": "aggregatorEnabled",
+      "description": "Send this Switch's events (connections, errors, monitoring alerts) to the Simulator Solutions Aggregator log service.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Event Logging (Aggregator)",
+      "default": true,
+      "gui": ""
+    },
+    {
+      "key": "aggregatorConsent",
+      "label": "aggregatorConsent",
+      "description": "The answer to the event-logging consent prompt: accepted, declined, or empty (not asked yet - the Switch asks at start-up while aggregatorEnabled is true). Written by the Switch.",
+      "type": "enum",
+      "rawType": "string",
+      "options": [
+        "",
+        "accepted",
+        "declined"
+      ],
+      "section": "Event Logging (Aggregator)",
+      "default": "",
+      "hand_edit_only": true,
+      "gui": ""
+    },
+    {
+      "key": "aggregatorUrl",
+      "label": "aggregatorUrl",
+      "description": "Aggregator endpoint the events are posted to.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Event Logging (Aggregator)",
+      "default": "https://aggregator.simulatorsolutions.com.au/events",
+      "gui": ""
+    },
+    {
+      "key": "aggregatorToken",
+      "label": "aggregatorToken",
+      "description": "Per-instance access token for the Aggregator. Enrolled automatically at runtime and rotated by the Switch; do not edit by hand.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Event Logging (Aggregator)",
+      "default": "",
+      "gui": ""
+    },
+    {
+      "key": "aggregatorTokenExpires",
+      "label": "aggregatorTokenExpires",
+      "description": "Expiry of aggregatorToken (ISO 8601, UTC), learned when the token is refreshed. Blank = unknown, so the Switch refreshes it. Managed by the Switch.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Event Logging (Aggregator)",
+      "default": "",
+      "gui": ""
+    },
+    {
+      "key": "floodProtectMonitoring",
+      "label": "floodProtectMonitoring",
+      "description": "Flood protection for monitoring (SNMP) events: suppress repeats of the same event beyond floodMaxEvents in floodWindowSecs.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Event Logging (Aggregator)",
+      "default": true,
+      "gui": ""
+    },
+    {
+      "key": "floodProtectWebsocket",
+      "label": "floodProtectWebsocket",
+      "description": "Flood protection for WebSocket events (for example repeated client connects and restarts).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Event Logging (Aggregator)",
+      "default": true,
+      "gui": ""
+    },
+    {
+      "key": "floodProtectUpstream",
+      "label": "floodProtectUpstream",
+      "description": "Flood protection for upstream (simulator connection) events.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Event Logging (Aggregator)",
+      "default": false,
+      "gui": ""
+    },
+    {
+      "key": "floodMaxEvents",
+      "label": "floodMaxEvents",
+      "description": "Flood protection: maximum events with the same key in one window before repeats are suppressed.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Event Logging (Aggregator)",
+      "default": 5,
+      "gui": ""
+    },
+    {
+      "key": "floodWindowSecs",
+      "label": "floodWindowSecs",
+      "description": "Flood protection: length of the rolling window, in seconds.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Event Logging (Aggregator)",
+      "default": 60,
+      "gui": ""
+    },
+    {
+      "key": "mailEnabled",
+      "label": "Enable SMTP Notifications",
+      "description": "enable email notifications of system use",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Email Notifications",
+      "default": "false",
+      "gui": "Configuration/General/Enable SMTP Notifications",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "mailFrom",
+      "label": "From",
+      "description": "email from address",
+      "type": "string",
+      "rawType": "string",
+      "section": "Email Notifications",
+      "default": "",
+      "gui": "Configuration/General/From",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "mailPort",
+      "label": "Port",
+      "description": "port for SMTP server",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Email Notifications",
+      "default": "",
+      "gui": "Configuration/General/Port",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "mailPwd",
+      "label": "Password",
+      "description": "password for SMTP account",
+      "type": "string",
+      "rawType": "string",
+      "section": "Email Notifications",
+      "default": "",
+      "gui": "Configuration/General/Password",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "mailServer",
+      "label": "Mail Host",
+      "description": "SMTP server address",
+      "type": "string",
+      "rawType": "string",
+      "section": "Email Notifications",
+      "default": "",
+      "gui": "Configuration/General/Mail Host",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "mailTo",
+      "label": "To",
+      "description": "recipient of SMTP email",
+      "type": "string",
+      "rawType": "string",
+      "section": "Email Notifications",
+      "default": "",
+      "gui": "Configuration/General/To",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "mailUser",
+      "label": "Username",
+      "description": "username for SMTP account",
+      "type": "string",
+      "rawType": "string",
+      "section": "Email Notifications",
+      "default": "",
+      "gui": "Configuration/General/Username",
+      "deprecated": "Not used: email notifications were removed (replaced by event logging to the Aggregator)."
+    },
+    {
+      "key": "enableSVP",
+      "label": "enableSVP",
+      "description": "Enable the SimStack View (SVP) relay: stream the aircraft position and visual state to SimStack View visual PCs. Licensed module.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimStack View (SVP)",
+      "default": false,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPort",
+      "label": "svpPort",
+      "description": "UDP port the SVP server listens on for SimStack View clients (used when svpPortDefault is false).",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "SimStack View (SVP)",
+      "default": 49310,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPortDefault",
+      "label": "svpPortDefault",
+      "description": "Use the default SVP port (49310) and ignore svpPort.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimStack View (SVP)",
+      "default": true,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPosSource",
+      "label": "svpPosSource",
+      "description": "Fast position source for SVP frames. Auto picks the one that matches the simulator type.",
+      "type": "enum",
+      "rawType": "enum",
+      "section": "SimStack View (SVP)",
+      "default": "Auto",
+      "gui": "",
+      "options": [
+        "Auto",
+        "PSX Boost",
+        "X-Plane RPOS",
+        "SimConnect"
+      ],
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPosHost",
+      "label": "svpPosHost",
+      "description": "Host of the position source. Blank = the upstream serverIP.",
+      "type": "string",
+      "rawType": "string",
+      "section": "SimStack View (SVP)",
+      "default": "",
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPosPort",
+      "label": "svpPosPort",
+      "description": "Port of the position source (default 10749 = PSX Boost). Used when svpPosPortDefault is false.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "SimStack View (SVP)",
+      "default": 10749,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPosPortDefault",
+      "label": "svpPosPortDefault",
+      "description": "Use the default port for the chosen position source and ignore svpPosPort.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimStack View (SVP)",
+      "default": true,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpPosRateHz",
+      "label": "svpPosRateHz",
+      "description": "Position sample rate sent to SimStack View, in Hz.",
+      "type": "float",
+      "rawType": "float",
+      "section": "SimStack View (SVP)",
+      "default": 60.0,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpElevInject",
+      "label": "svpElevInject",
+      "description": "PSX: inject the ground elevation reported by MSFS (SimStack View) back into PSX (Qi198).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimStack View (SVP)",
+      "default": false,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "svpAglMatch",
+      "label": "svpAglMatch",
+      "description": "Match the source height above ground to the MSFS terrain at low height, so the visual aircraft does not float or sink.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "SimStack View (SVP)",
+      "default": true,
+      "gui": "",
+      "licensing": "SVP Server module"
+    },
+    {
+      "key": "dropARINCOnError",
+      "label": "dropARINCOnError",
+      "description": "Abort ARINC 740 transmission on unrecoverable printer error",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Printers (ARINC 740)",
+      "default": "true"
+    },
+    {
+      "key": "ARINC740WordDelay",
+      "label": "ARINC740WordDelay",
+      "description": "We are too fast - add ms delay for sending printer words",
+      "type": "integer",
+      "rawType": "ms",
+      "section": "Printers (ARINC 740)",
+      "default": "5",
+      "unit": "ms",
+      "deprecated": "Not used by this Switch version (the ARINC 740 printer timing moved out of Switch.ini)."
+    },
+    {
+      "key": "complianceMax",
+      "label": "complianceMax",
+      "description": "maximum number of milliseconds tolerable for roundtrip FAA compliance",
+      "type": "integer",
+      "rawType": "ms",
+      "section": "FAA Compliance",
+      "default": "100",
+      "unit": "ms",
+      "licensing": "Compliance latency monitoring"
+    },
+    {
+      "key": "complianceList",
+      "label": "complianceList",
+      "description": "similar to appList, CSV separated list of IDs to run compliance loops",
+      "type": "string",
+      "rawType": "CSV string",
+      "section": "FAA Compliance",
+      "default": "",
+      "licensing": "Compliance latency monitoring"
+    },
+    {
+      "key": "diagnostics",
+      "label": "diagnostics",
+      "description": "Extra client diagnostics in the debug output.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": "false"
+    },
+    {
+      "key": "drLogDir",
+      "label": "Log location",
+      "description": "The folder for the debug and connection log files.",
+      "type": "string",
+      "rawType": "string",
+      "section": "Logging & Debug",
+      "default": ".\\",
+      "gui": "Configuration/General/Log location",
+      "example": "D:\\SimStack\\Switch\\logs"
+    },
+    {
+      "key": "enableConnectionLog",
+      "label": "Connections (to File)",
+      "description": "Writes each connection and disconnection of the boards and the simulator to connlog.txt.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": "false",
+      "gui": "Configuration/General/Connections (to File)"
+    },
+    {
+      "key": "enableDataRecorder",
+      "label": "enableDataRecorder",
+      "description": "Write the client traffic log to a file in drLogDir (the screen log follows enableDebug).",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": "false"
+    },
+    {
+      "key": "enableDebug",
+      "label": "To Screen",
+      "description": "Shows basic debug information on the Debug tab. With the window's To File option, the messages also go to a file in drLogDir.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": "false",
+      "gui": "Configuration/General/To Screen"
+    },
+    {
+      "key": "enableDebugDetailed",
+      "label": "Enhanced",
+      "description": "Adds detailed information, including Q-code values, to the screen or the file.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": "false",
+      "gui": "Configuration/General/Enhanced"
+    },
+    {
+      "key": "debugAddons",
+      "label": "debugAddons",
+      "description": "Debug output for addon message handling.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": false,
+      "gui": ""
+    },
+    {
+      "key": "debugBitFields",
+      "label": "debugBitFields",
+      "description": "Debug output for FSUIPC bit-field variables.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Logging & Debug",
+      "default": false,
+      "gui": ""
+    },
+    {
+      "key": "licensedKey",
+      "label": "Key",
+      "description": "The licence Key from Simulator Solutions. The License tab shows it.",
+      "type": "string",
+      "rawType": "string",
+      "section": "License",
+      "default": "",
+      "gui": "Configuration/License/Key"
+    },
+    {
+      "key": "licensedOrg",
+      "label": "Name",
+      "description": "The licence Name, as Simulator Solutions issued it (usually an email address). Central logging identifies the site by it.",
+      "type": "string",
+      "rawType": "string",
+      "section": "License",
+      "default": "",
+      "gui": "Configuration/License/Name"
+    },
+    {
+      "key": "ismaster",
+      "label": "ismaster",
+      "description": "This Switch is the master: it sends the configuration to clients when they connect. Leave true unless this Switch is a secondary.",
+      "type": "boolean",
+      "rawType": "boolean",
+      "section": "Internal",
+      "default": "false"
+    },
+    {
+      "key": "sleepTimeMicros",
+      "label": "sleepTimeMicros",
+      "description": "Pause between client send loops, in microseconds. Tuning value; leave at 1.",
+      "type": "integer",
+      "rawType": "integer",
+      "section": "Internal",
+      "default": "1"
+    }
+  ],
+  "notes_md": [
+    "> [!CAUTION]\n> **Stop the Switch before you edit `Switch.ini`.** The Switch writes every setting to `Switch.ini` when it exits, so a change made while it runs is lost. This applies most to the settings that have no control in the Switch window (for example `enableScripting`, `enableSNMP`, `enableTLS` and `appList`): only a file edit sets them."
+  ]
+}

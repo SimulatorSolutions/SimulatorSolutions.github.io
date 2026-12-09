@@ -1,0 +1,394 @@
+{
+ "host": "switch",
+ "label": "SimStack Switch",
+ "source": "SwitchFS/src/SimStackSwitch/ScriptContext.java",
+ "convention": "Dictionary Evaluation S;SCRIPT;fn;arg1;... calls fn(ctx). ctx.rawValue / ctx.value hold the incoming value and ctx.args the extra arguments. Return the value to send on (a string or number); return null or undefined to drop the message. Scripts load from the Switch's scriptDirectory (top level only) and reload automatically within about 5 s of a save.",
+ "hooks": [],
+ "generated_by": "SwitchFS/tools/gen_ctx_api.py",
+ "fields": [
+  {
+   "name": "clientId",
+   "type": "String",
+   "doc": "the ID of the client the data came from: \"0\" = the upstream simulator, \"9998\" = the web interface, any other number = a connected client"
+  },
+  {
+   "name": "qcode",
+   "type": "String",
+   "doc": "the Q-code being processed, for example \"Qi215\""
+  },
+  {
+   "name": "rawValue",
+   "type": "String",
+   "doc": "the incoming data exactly as it arrived, as a string - use it for data that is not a number"
+  },
+  {
+   "name": "value",
+   "type": "double",
+   "doc": "the incoming data as a number, or NaN if it is not numeric"
+  },
+  {
+   "name": "args",
+   "type": "String[]",
+   "doc": "the extra arguments after the function name in the dictionary entry (S;SCRIPT;fn;arg1;...), or null if there are none"
+  }
+ ],
+ "methods": [
+  {
+   "name": "getQ",
+   "returns": "String",
+   "params": [
+    {
+     "name": "qcode",
+     "type": "String",
+     "kind": "qcode",
+     "doc": "Q-code to look up (e.g. \"Qi215\")"
+    }
+   ],
+   "summary": "Read the current value of any Q-code from the global data table.",
+   "doc": "Read the current value of any Q-code from the global data table.",
+   "returns_doc": "current value as String, or null if that Q-code has no value yet",
+   "group": "Read data",
+   "deprecated": false
+  },
+  {
+   "name": "addToQueue",
+   "returns": "void",
+   "params": [
+    {
+     "name": "msg",
+     "type": "String",
+     "kind": "",
+     "doc": "formatted message string"
+    }
+   ],
+   "summary": "Add a message to the main Switch input queue, so it goes through normal routing (evaluation and distribution to all clients) like any other message.",
+   "doc": "Add a message to the main Switch input queue, so it goes through normal routing (evaluation and distribution to all clients) like any other message. Format: \"clientId@Qxxx=value\", for example \"0@Qi215=112.5\". If the target Q-code also has a SCRIPT evaluation that queues back, the hop guard drops the message once the chain is longer than MAX_SCRIPT_HOPS, so a feedback loop cannot run forever.",
+   "returns_doc": "",
+   "group": "Send data",
+   "deprecated": false
+  },
+  {
+   "name": "sendToWeb",
+   "returns": "void",
+   "params": [
+    {
+     "name": "msg",
+     "type": "String",
+     "kind": "",
+     "doc": "message to broadcast to web clients"
+    }
+   ],
+   "summary": "Send a message straight to every connected WebSocket client (SimControl and the other web pages), without evaluation.",
+   "doc": "Send a message straight to every connected WebSocket client (SimControl and the other web pages), without evaluation. Format is typically \"Qxxx=value\" or \"addon=...\". The message is queued to the WebSocket dispatcher.",
+   "returns_doc": "",
+   "group": "Send data",
+   "deprecated": false
+  },
+  {
+   "name": "sendToClient",
+   "returns": "void",
+   "params": [
+    {
+     "name": "id",
+     "type": "int",
+     "kind": "",
+     "doc": "client ID number"
+    },
+    {
+     "name": "msg",
+     "type": "String",
+     "kind": "",
+     "doc": "message string (without client@ prefix)"
+    }
+   ],
+   "summary": "Send a message to one connected client, chosen by its ID number.",
+   "doc": "Send a message to one connected client, chosen by its ID number. Nothing happens if no client has that ID.",
+   "returns_doc": "",
+   "group": "Send data",
+   "deprecated": false
+  },
+  {
+   "name": "log",
+   "returns": "void",
+   "params": [
+    {
+     "name": "msg",
+     "type": "String",
+     "kind": "",
+     "doc": "message to print"
+    }
+   ],
+   "summary": "Print a debug message to the Switch console, with the prefix [Script].",
+   "doc": "Print a debug message to the Switch console, with the prefix [Script].",
+   "returns_doc": "",
+   "group": "Debugging",
+   "deprecated": false
+  },
+  {
+   "name": "svpEnabled",
+   "returns": "boolean",
+   "params": [],
+   "summary": "True while the SVP relay runs - scripts may skip their conversion work when false.",
+   "doc": "True while the SVP relay runs - scripts may skip their conversion work when false.",
+   "returns_doc": "",
+   "group": "SimStack View (SVP)",
+   "deprecated": false
+  },
+  {
+   "name": "svp",
+   "returns": "void",
+   "params": [
+    {
+     "name": "channel",
+     "type": "String",
+     "kind": "",
+     "doc": ""
+    },
+    {
+     "name": "value",
+     "type": "double",
+     "kind": "",
+     "doc": ""
+    }
+   ],
+   "summary": "Set an SVP visual channel: aileron_l/_r, elevator, rudder (-1..1); flaps_l/_r, slats, spoiler_l/_r, speedbrake, gear0..2, engine0..3, reverser0..3, door0..7 (0..1); steering (deg); spare0..7.",
+   "doc": "Set an SVP visual channel: aileron_l/_r, elevator, rudder (-1..1); flaps_l/_r, slats, spoiler_l/_r, speedbrake, gear0..2, engine0..3, reverser0..3, door0..7 (0..1); steering (deg); spare0..7. A light (\"light.strobe\") or flag (\"on_ground\", \"paused\") is set when value != 0.",
+   "returns_doc": "",
+   "group": "SimStack View (SVP)",
+   "deprecated": false
+  },
+  {
+   "name": "svpFlag",
+   "returns": "void",
+   "params": [
+    {
+     "name": "name",
+     "type": "String",
+     "kind": "",
+     "doc": ""
+    },
+    {
+     "name": "on",
+     "type": "boolean",
+     "kind": "",
+     "doc": ""
+    }
+   ],
+   "summary": "Set an SVP light (\"light.nav\" ...",
+   "doc": "Set an SVP light (\"light.nav\" ... \"light.runway_turnoff\") or flag (\"on_ground\", \"paused\").",
+   "returns_doc": "",
+   "group": "SimStack View (SVP)",
+   "deprecated": false
+  },
+  {
+   "name": "svpTime",
+   "returns": "void",
+   "params": [
+    {
+     "name": "epochMs",
+     "type": "double",
+     "kind": "",
+     "doc": ""
+    }
+   ],
+   "summary": "Set the sim's UTC time (epoch milliseconds) for SVP ENV messages.",
+   "doc": "Set the sim's UTC time (epoch milliseconds) for SVP ENV messages.",
+   "returns_doc": "",
+   "group": "SimStack View (SVP)",
+   "deprecated": false
+  },
+  {
+   "name": "vjoyReady",
+   "returns": "boolean",
+   "params": [
+    {
+     "name": "dev",
+     "type": "int",
+     "kind": "",
+     "doc": "vJoy device number (1-16)"
+    }
+   ],
+   "summary": "True when the vJoy driver is up and the Switch owns this vJoy device.",
+   "doc": "True when the vJoy driver is up and the Switch owns this vJoy device.",
+   "returns_doc": "true if ctx.vjoyAxis() and ctx.vjoyButton() can set this device",
+   "group": "vJoy and response curves",
+   "deprecated": false
+  },
+  {
+   "name": "vjoyAxis",
+   "returns": "boolean",
+   "params": [
+    {
+     "name": "dev",
+     "type": "int",
+     "kind": "",
+     "doc": "vJoy device number (1-16)"
+    },
+    {
+     "name": "axis",
+     "type": "int",
+     "kind": "",
+     "doc": "axis index: 1 = X, 2 = Y, 3 = Z, 4 = RX, 5 = RY, 6 = RZ, 7 = SL0, 8 = SL1"
+    },
+    {
+     "name": "value",
+     "type": "double",
+     "kind": "",
+     "doc": "the value to send, in input-range units (usually ctx.value)"
+    },
+    {
+     "name": "inMin",
+     "type": "double",
+     "kind": "",
+     "doc": "input range lower bound"
+    },
+    {
+     "name": "inMax",
+     "type": "double",
+     "kind": "",
+     "doc": "input range upper bound"
+    }
+   ],
+   "summary": "Set a vJoy axis from a value, mapped in a straight line from inMin..inMax onto 0..32767.",
+   "doc": "Set a vJoy axis from a value, mapped in a straight line from inMin..inMax onto 0..32767. If inMin is greater than inMax the axis is inverted. A value outside the range is clamped.",
+   "returns_doc": "true if the axis was set",
+   "group": "vJoy and response curves",
+   "deprecated": false
+  },
+  {
+   "name": "vjoyAxisCurve",
+   "returns": "boolean",
+   "params": [
+    {
+     "name": "dev",
+     "type": "int",
+     "kind": "",
+     "doc": "vJoy device number (1-16)"
+    },
+    {
+     "name": "axis",
+     "type": "int",
+     "kind": "",
+     "doc": "axis index: 1 = X, 2 = Y, 3 = Z, 4 = RX, 5 = RY, 6 = RZ, 7 = SL0, 8 = SL1"
+    },
+    {
+     "name": "value",
+     "type": "double",
+     "kind": "",
+     "doc": "the value to send, in input-range units (usually ctx.value)"
+    },
+    {
+     "name": "inMin",
+     "type": "double",
+     "kind": "",
+     "doc": "input range lower bound (greater than inMax inverts the axis)"
+    },
+    {
+     "name": "inMax",
+     "type": "double",
+     "kind": "",
+     "doc": "input range upper bound"
+    },
+    {
+     "name": "curveId",
+     "type": "int",
+     "kind": "",
+     "doc": "curve profile id from the Curves tab"
+    },
+    {
+     "name": "centre",
+     "type": "double",
+     "kind": "",
+     "doc": "raw value that means centre, for a bipolar curve; pass NaN for the midpoint of the range"
+    }
+   ],
+   "summary": "Set a vJoy axis from a value through a response curve from the Curves tab.",
+   "doc": "Set a vJoy axis from a value through a response curve from the Curves tab. Same as vjoyAxis() but shaped by curve profile curveId. Unlicensed (QCONFIG) or a missing profile falls back to the straight line, so the axis still moves.",
+   "returns_doc": "true if the axis was set",
+   "group": "vJoy and response curves",
+   "deprecated": false
+  },
+  {
+   "name": "vjoyButton",
+   "returns": "boolean",
+   "params": [
+    {
+     "name": "dev",
+     "type": "int",
+     "kind": "",
+     "doc": "vJoy device number (1-16)"
+    },
+    {
+     "name": "button",
+     "type": "int",
+     "kind": "",
+     "doc": "button number (1-128)"
+    },
+    {
+     "name": "on",
+     "type": "boolean",
+     "kind": "",
+     "doc": "true = pressed, false = released"
+    }
+   ],
+   "summary": "Press or release a vJoy button.",
+   "doc": "Press or release a vJoy button.",
+   "returns_doc": "true if the button was set",
+   "group": "vJoy and response curves",
+   "deprecated": false
+  },
+  {
+   "name": "curve",
+   "returns": "double",
+   "params": [
+    {
+     "name": "curveId",
+     "type": "int",
+     "kind": "",
+     "doc": "curve profile id from the Curves tab"
+    },
+    {
+     "name": "value",
+     "type": "double",
+     "kind": "",
+     "doc": "the value to shape, in input-range units"
+    },
+    {
+     "name": "inMin",
+     "type": "double",
+     "kind": "",
+     "doc": "input range lower bound"
+    },
+    {
+     "name": "inMax",
+     "type": "double",
+     "kind": "",
+     "doc": "input range upper bound"
+    },
+    {
+     "name": "outMin",
+     "type": "double",
+     "kind": "",
+     "doc": "output range lower bound"
+    },
+    {
+     "name": "outMax",
+     "type": "double",
+     "kind": "",
+     "doc": "output range upper bound"
+    },
+    {
+     "name": "centre",
+     "type": "double",
+     "kind": "",
+     "doc": "raw value that means centre, for a bipolar curve; pass NaN for the midpoint of the range"
+    }
+   ],
+   "summary": "Map a value through a response curve from the Curves tab and return the result, without vJoy.",
+   "doc": "Map a value through a response curve from the Curves tab and return the result, without vJoy. Use it to shape any value - a dataref, a mixer level, a gauge. Unlicensed (QCONFIG) or a missing profile falls back to the straight line, the same rule as the CURVE evaluation.",
+   "returns_doc": "the shaped value in output-range units",
+   "group": "vJoy and response curves",
+   "deprecated": false
+  }
+ ]
+}
