@@ -198,6 +198,23 @@
    "deprecated": false
   },
   {
+   "name": "svpWeather",
+   "returns": "boolean",
+   "params": [
+    {
+     "name": "json",
+     "type": "String",
+     "kind": "",
+     "doc": "the svp-wx object as JSON text, at most 4096 bytes (UTF-8)"
+    }
+   ],
+   "summary": "Set the weather for SimStack View, as svp-wx JSON (SimView protocol/SVP.md 3.4): build an object with svp_wx: 1 and the fields you have, and pass JSON.stringify(obj).",
+   "doc": "Set the weather for SimStack View, as svp-wx JSON (SimView protocol/SVP.md 3.4): build an object with svp_wx: 1 and the fields you have, and pass JSON.stringify(obj). The SVP Server sends it in a WX message at once when it changes, to each new client, and every 10 s. SimStack View checks every field and logs one line naming a bad one.",
+   "returns_doc": "true if the text is new; false if it is the same as the last one, or refused (logged once)",
+   "group": "SimStack View (SVP)",
+   "deprecated": false
+  },
+  {
    "name": "vjoyReady",
    "returns": "boolean",
    "params": [

@@ -40,7 +40,7 @@
     "Printers (ARINC 740)",
     "FAA Compliance",
     "Logging & Debug",
-    "License",
+    "Licence",
     "Tech Log",
     "Internal",
     "Uncatalogued"
@@ -1027,7 +1027,7 @@
       "rawType": "boolean",
       "section": "Event Logging (Aggregator)",
       "default": true,
-      "gui": ""
+      "gui": "Configuration/General/Enable Updates & Central Logging"
     },
     {
       "key": "aggregatorConsent",
@@ -1048,11 +1048,11 @@
     {
       "key": "aggregatorUrl",
       "label": "aggregatorUrl",
-      "description": "Aggregator endpoint the events are posted to.",
+      "description": "Aggregator endpoint the events are posted to. Keep the logging. host: the aggregator. host is the dashboard, which needs a person to sign in, so events sent there are lost. A blank value uses the default. The old https://aggregator.simulatorsolutions.com.au/events address, saved by earlier versions, is switched to the default when the app starts.",
       "type": "string",
       "rawType": "string",
       "section": "Event Logging (Aggregator)",
-      "default": "https://aggregator.simulatorsolutions.com.au/events",
+      "default": "https://logging.simulatorsolutions.com.au/events",
       "gui": ""
     },
     {
@@ -1083,7 +1083,8 @@
       "rawType": "boolean",
       "section": "Event Logging (Aggregator)",
       "default": true,
-      "gui": ""
+      "gui": "",
+      "hand_edit_only": true
     },
     {
       "key": "floodProtectWebsocket",
@@ -1093,7 +1094,8 @@
       "rawType": "boolean",
       "section": "Event Logging (Aggregator)",
       "default": true,
-      "gui": ""
+      "gui": "",
+      "hand_edit_only": true
     },
     {
       "key": "floodProtectUpstream",
@@ -1103,7 +1105,8 @@
       "rawType": "boolean",
       "section": "Event Logging (Aggregator)",
       "default": false,
-      "gui": ""
+      "gui": "",
+      "hand_edit_only": true
     },
     {
       "key": "floodMaxEvents",
@@ -1113,7 +1116,8 @@
       "rawType": "integer",
       "section": "Event Logging (Aggregator)",
       "default": 5,
-      "gui": ""
+      "gui": "",
+      "hand_edit_only": true
     },
     {
       "key": "floodWindowSecs",
@@ -1123,7 +1127,8 @@
       "rawType": "integer",
       "section": "Event Logging (Aggregator)",
       "default": 60,
-      "gui": ""
+      "gui": "",
+      "hand_edit_only": true
     },
     {
       "key": "mailEnabled",
@@ -1362,7 +1367,7 @@
     {
       "key": "diagnostics",
       "label": "diagnostics",
-      "description": "Extra client diagnostics in the debug output.",
+      "description": "Shows the From / Sec and To / Sec columns in the client table (lines per second from and to each board, updated once a second), and adds a Diagnostics button to the Manage Client dialog that opens a live per-code traffic window for that board. There is no control in the Switch window: edit Switch.ini with the Switch closed.",
       "type": "boolean",
       "rawType": "boolean",
       "section": "Logging & Debug",
@@ -1440,13 +1445,13 @@
     },
     {
       "key": "licensedKey",
-      "label": "Key",
-      "description": "The licence Key from Simulator Solutions. The License tab shows it.",
+      "label": "Licence key",
+      "description": "The licence key from Simulator Solutions. The Licence tab shows it.",
       "type": "string",
       "rawType": "string",
-      "section": "License",
+      "section": "Licence",
       "default": "",
-      "gui": "Configuration/License/Key"
+      "gui": "Configuration/Licence/Licence key"
     },
     {
       "key": "licensedOrg",
@@ -1454,9 +1459,9 @@
       "description": "The licence Name, as Simulator Solutions issued it (usually an email address). Central logging identifies the site by it.",
       "type": "string",
       "rawType": "string",
-      "section": "License",
+      "section": "Licence",
       "default": "",
-      "gui": "Configuration/License/Name"
+      "gui": "Configuration/Licence/Name"
     },
     {
       "key": "ismaster",
