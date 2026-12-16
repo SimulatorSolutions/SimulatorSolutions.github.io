@@ -140,8 +140,8 @@
 
 <table>
 <tr><th>Control</th><th>Where</th></tr>
-<tr><td>A Claude icon button (tooltip <em>Launch Claude AI Assistant</em>)</td><td>At the right end of the main editor toolbar</td></tr>
-<tr><td><strong>Launch Claude AI</strong> (<code>Ctrl+Alt+L</code>)</td><td>In the <strong>Action</strong> menu</td></tr>
+<tr><td>A Claude icon button (tooltip <em>Launch Claude AI Assistant (Ctrl + Alt + L)</em>)</td><td>At the right end of the main editor toolbar</td></tr>
+<tr><td><strong>Launch Claude AI Assistant</strong> (<code>Ctrl+Alt+L</code>)</td><td>In the <strong>Action</strong> menu</td></tr>
 </table>
 
 <p>To turn the assistant off again, set <code>enableClaudeAI=false</code> the same way.</p>
@@ -150,9 +150,9 @@
 
 <h3 id="open-the-panel">Open the panel</h3>
 
-<p>Click the Claude toolbar button, or select <strong>Action &gt; Launch Claude AI</strong> (<code>Ctrl+Alt+L</code>). The chat opens as an editor tab named <strong>Claude AI</strong>, next to your code tabs. If the tab is already open, the Loader brings it to the front.</p>
+<p>Click the Claude toolbar button, or select <strong>Action &gt; Launch Claude AI Assistant</strong> (<code>Ctrl+Alt+L</code>). The chat opens as an editor tab named <strong>Claude AI Assistant</strong>, next to your code tabs. If the tab is already open, the Loader brings it to the front.</p>
 
-<div class="callout callout-tip">Drag the <strong>Claude AI</strong> tab to the right edge of the editor area to split the view. You then see your sketch and the chat side by side, which makes it easy to follow a suggestion line by line.</div>
+<div class="callout callout-tip">Drag the <strong>Claude AI Assistant</strong> tab to the right edge of the editor area to split the view. You then see your sketch and the chat side by side, which makes it easy to follow a suggestion line by line.</div>
 
 <p>The panel has three parts: a toolbar across the top, the conversation in the middle, and an input box with <strong>Send</strong> and <strong>Stop</strong> buttons at the bottom.</p>
 
@@ -193,8 +193,8 @@
 <tr><td><strong>New</strong></td><td>Starts a new, empty conversation. The current conversation is already saved, so you can return to it.</td></tr>
 <tr><td>Conversation list</td><td>Drop-down list of your saved conversations, newest first. Select one to reopen it.</td></tr>
 <tr><td><strong>Rename</strong></td><td>Gives the current conversation a new name. By default a conversation is named after the first 40 characters of its first message.</td></tr>
-<tr><td><strong>Clear</strong></td><td>Deletes the current conversation (after you confirm) and gives you an empty chat. This cannot be undone.</td></tr>
-<tr><td><strong>Settings</strong></td><td>Opens a small dialog with <strong>Reset API Key</strong> (deletes the saved key; the Loader asks for a key again on your next message) and <strong>Reload Context Library</strong> (same as the next button, and also shows a summary of what was loaded).</td></tr>
+<tr><td><strong>Delete</strong></td><td>Deletes the current conversation and its saved copy (after you confirm), and gives you an empty chat. This cannot be undone.</td></tr>
+<tr><td><strong>Settings</strong></td><td>Opens a small dialog with <strong>Reset API Key</strong> (deletes the saved key; the Loader asks for a key again on your next message) and <strong>Reload Context</strong> (the same as the next button).</td></tr>
 <tr><td><strong>Reload Context</strong></td><td>Reads the <code>simstack_context</code> folder again, so Claude picks up files you added or changed without a restart of the Loader.</td></tr>
 <tr><td><strong>Include All Open Tabs</strong></td><td>When ticked, Claude gets the text of every open editor tab, not only the active one. Use it for a sketch that is split over several files.</td></tr>
 <tr><td><strong>Model</strong></td><td>Selects which Claude model answers. See the next table.</td></tr>
@@ -223,7 +223,7 @@
 <ul>
   <li>To start on a new topic, click <strong>New</strong>. A fresh conversation keeps Claude focused and costs less, because the old messages are not sent again.</li>
   <li>To go back to an earlier conversation, select it in the conversation list.</li>
-  <li>To delete one, open it and click <strong>Clear</strong>.</li>
+  <li>To delete one, open it and click <strong>Delete</strong>.</li>
 </ul>
 
 <p>Each conversation is a JSON file in the <code>claude_conversations</code> folder in the Loader working folder. The same folder holds <code>_index.json</code>, which records the conversation that was last open. To remove all your chat history, close the Loader and delete the folder.</p>
@@ -380,7 +380,7 @@ tokens_est: 400
 
 <table>
 <tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
-<tr><td>No Claude button on the toolbar and no <strong>Launch Claude AI</strong> menu item</td><td>The assistant is off.</td><td>Close the Loader, set <code>enableClaudeAI=true</code> in <code>Loader.ini</code>, and start the Loader again.</td></tr>
+<tr><td>No Claude button on the toolbar and no <strong>Launch Claude AI Assistant</strong> menu item</td><td>The assistant is off.</td><td>Close the Loader, set <code>enableClaudeAI=true</code> in <code>Loader.ini</code>, and start the Loader again.</td></tr>
 <tr><td><em>Invalid API key. Must start with 'sk-ant-'.</em> when you paste a key</td><td>The text is not an Anthropic API key.</td><td>Copy the key again from the console. A claude.ai subscription has no API key.</td></tr>
 <tr><td><em>Error: Invalid API key (401). Reset in Settings.</em></td><td>The saved key is wrong, deleted or disabled.</td><td>Click <strong>Settings &gt; Reset API Key</strong>, then send a message and enter a valid key.</td></tr>
 <tr><td><em>Error: Bad request (400)</em> with a message about your credit balance</td><td>The account has no credit left.</td><td>Add credit on the <a href="https://console.anthropic.com/settings/billing">billing page</a>.</td></tr>
