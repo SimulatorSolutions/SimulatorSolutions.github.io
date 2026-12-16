@@ -1,7 +1,7 @@
-# SimStack update manifest - signed 2026-12-16 11:09:47
+# SimStack update manifest - signed 2026-12-16 11:41:01
 # app: simswitch
 # version: 9.187
-7d129bf0167f11e0b8b6e114263e4ed827e043a168d5d663117af4c6ad341a6c SimStackSwitch.jar
+8fca8107016739aa2586b7f0943ed2debbdee10ee9544a174878d920040fc83a SimStackSwitch.jar
 e4a777b03203edcc8a0b61c6c739df30d5b7576218328be37d7aa9f677af8700 Vjoy/32/vJoyInterface.dll
 4cbc28a1c9b0201dc0a6da10df80b4bcdcd1207d192f4331364a5688554cc307 Vjoy/64/libJvJoyInterfaceNative.dll
 199316aaefac95118e869c07e7f332ce492dd9a8b6dac5a3ca20b1d5bb5058a1 Vjoy/64/vJoyInterface.dll
@@ -11,4 +11,4 @@ d801ecca8ae5be7227d68bb50247ca3b712f39dde1601494d4a175bc6282567e Vjoy/LICENSE-vJ
 2f556eb46d22b3c4a41090ab4cb676172d1f28cfe2c615540b868135e80a8d6e fsuipc_java32.dll
 93fb5f9349490f6bc4ae793b76d91d984252f18972d279fa5c8177f80d10b674 fsuipc_java64.dll
 6f02538e7529871d9251d5a8fccf16b3fa9384c2dc7d4421f4bb9c6cf9b1bd0b licenses.txt
-480f8ef7c6e251f894c40f0144bf74337d6e85cc1c9b2c1d22e8b6587b18e83c switch_settings.json
+6eebdda33b43057f45bddcab8fe943f889e9ff8ac7575bf97d5f2cb805bd7c6c switch_settings.json

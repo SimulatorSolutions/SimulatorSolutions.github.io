@@ -507,8 +507,7 @@
       "rawType": "boolean",
       "section": "Clients",
       "default": "false",
-      "gui": "Configuration/SimControl/Client Qe",
-      "licensing": "Web Server module"
+      "gui": "Configuration/General/Client Qe"
     },
     {
       "key": "enableJoyTln",
