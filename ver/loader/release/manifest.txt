@@ -1,7 +1,7 @@
-# SimStack update manifest - signed 2026-12-16 11:11:03
+# SimStack update manifest - signed 2026-12-21 10:27:50
 # app: loader
 # version: 7.20
-2a7700f31d98c8a2b425f35b6c594b000044279d634e9b0d9f3dc53dd3bc2af0 Loader.jar
+0f2fd7e64dd630d901ab412229b8854084bff9aed0719f140b5dc31aadb559ff Loader.jar
 2acfe39be48ad189c5d83c512c53c56d644a5fded2a6d02746ead5970dd17e23 boardtype.json
 bd46afad26e1e1fabda85a80bd5bedf614790ff97cc5c39aaf043617ed9f8408 claude_ai_guide.html
 7bbd3aad85ec4db862c066b937b02963ffb2960da7aefde05c187b32b3319d3d hex/FTRWeb.hex
